@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const TITLE = "Get in shape one last time | Founder's Fitness Brief";
 const DESCRIPTION =
-    "For the founder whose presence shrinks the moment his shirt comes off. You’re sure the problem is you. But not a single plan you tried could survive your schedule.";
+    "For the founder who is 4 weeks into eating clean and already waiting to fail. Every Thursday, I break down how you become the guy who stays in shape, even when work blows up.";
 
 
 export const metadata: Metadata = {
@@ -120,8 +120,8 @@ export default function BriefPage() {
                             </h1>
 
                             <p className="mt-4 md:mt-6 text-lg md:text-2xl [@media(max-height:500px)]:mt-3 [@media(max-height:500px)]:text-lg leading-[1.45] text-pretty font-medium text-bleu-nuit/75 max-w-[30em]">
-                                <strong className="block mb-1 font-bold text-bleu-nuit">For the founder whose presence shrinks the moment his shirt comes off.</strong>
-                                You’re sure the problem is you. But not a single plan you tried could survive your schedule.
+                                <strong className="block mb-1 font-bold text-bleu-nuit">For the founder who is 4 weeks into eating clean and already waiting to fail.</strong>
+                                Every Thursday, I break down how you become the guy who stays in shape, even when work blows up.
                             </p>
 
                             <div className="mt-10 md:mt-12 [@media(max-height:500px)]:mt-6">
