@@ -78,10 +78,6 @@ export const Navbar = memo(() => {
           <CTAButton cal size="sm" variant="light">{BOOK_BUTTON}</CTAButton>
         </div>
 
-        <div className="lg:hidden ml-auto -mr-2">
-          <CTAButton cal size="sm" variant="light" icon={false} className="!h-9 !px-3 !text-xs">{BOOK_BUTTON}</CTAButton>
-        </div>
-
         <button
           ref={menuButtonRef}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
