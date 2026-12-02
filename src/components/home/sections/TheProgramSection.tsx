@@ -52,7 +52,7 @@ export function TheProgramSection({ content }: TheProgramSectionProps) {
           <figure className="mt-12 lg:mt-0">
             <figcaption className="mb-4 text-sm font-bold uppercase tracking-[-0.02em] text-white/70">{content.message.caption}</figcaption>
             <div
-              className="max-w-[400px] border-2 border-white shadow-[3px_3px_0_0_var(--bleu-accent)] bg-[#0b141a] overflow-hidden"
+              className="w-full max-w-[720px] lg:max-w-[400px] border-2 border-white shadow-[3px_3px_0_0_var(--bleu-accent)] bg-[#0b141a] overflow-hidden"
               style={{ aspectRatio: `${content.message.width} / ${content.message.crop}` }}
             >
               <Image src={content.message.image} alt={content.message.alt} width={content.message.width} height={content.message.height} sizes="400px" className="block w-full h-full object-cover object-top" />

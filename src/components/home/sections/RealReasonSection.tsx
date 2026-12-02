@@ -21,7 +21,7 @@ function Reason({ reason }: { reason: ReasonItem }) {
     <li>
       <p className="mb-4 text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">{reason.caption}</p>
       <div
-        className="max-w-[360px] border-2 border-bleu-nuit shadow-brutal-md bg-[#0b141a] overflow-hidden"
+        className="w-full max-w-[720px] lg:max-w-[360px] border-2 border-bleu-nuit shadow-brutal-md bg-[#0b141a] overflow-hidden"
         style={reason.crop ? { aspectRatio: `${reason.width} / ${reason.crop}` } : undefined}
       >
         <Image

@@ -1,23 +1,19 @@
-"use client";
-
-import { useRef } from "react";
 import { PhotoCard } from "@/components/home/PhotoCard";
-import { ScrollArrows, useScrollArrows } from "@/components/home/ScrollArrows";
 import { SectionBadge } from "@/components/ui/SectionBadge";
 import type { FollowUpPhotosSectionProps } from "@/components/home/types";
 
 /**
- * "The follow-up photos": the fastest proof, right after his own story.
- * Phone: a sideways row with the page's scroll arrows above it.
- * Desktop: the three photos side by side. The weeks are printed on each photo.
+ * "The results": the fastest proof, straight after the hero.
+ * Phone: the three photos one under the other, like every other group on
+ * the page (Bart, 2 Dec: no sideways slider for three). Tablet and desktop:
+ * three side by side. The weeks are printed on each photo; who he is sits
+ * under it.
  */
 export function FollowUpPhotosSection({ content }: FollowUpPhotosSectionProps) {
-  const ref = useRef<HTMLUListElement>(null);
-  const arrows = useScrollArrows(ref);
   return (
     <section id="results" className="bg-bleu-fumee text-bleu-nuit border-t-2 border-bleu-nuit" aria-labelledby="photos-title">
-      <div className="max-w-7xl mx-auto py-16 lg:px-12 lg:py-28">
-        <div className="px-6 lg:px-0 max-w-[720px]">
+      <div className="max-w-7xl mx-auto px-6 py-16 lg:px-12 lg:py-28">
+        <div className="max-w-[720px]">
           <SectionBadge>{content.label}</SectionBadge>
           <h2 id="photos-title" className="heading-section">
             {content.title}
@@ -25,19 +21,13 @@ export function FollowUpPhotosSection({ content }: FollowUpPhotosSectionProps) {
           <p className="mt-6 text-body text-bleu-nuit/75">{content.intro}</p>
         </div>
 
-        <ScrollArrows {...arrows} className="mt-8 px-6 justify-end lg:hidden" />
-        <ul
-          ref={ref}
-          className="mt-5 lg:mt-14 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 px-6 pb-3 scrollbar-hide lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
-          aria-label="Before-and-after photos"
-        >
+        <ul className="mt-10 lg:mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6 lg:gap-8" aria-label="Before-and-after photos">
           {content.photos.map((photo) => (
-            <li key={photo.src} className="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-auto">
-              <PhotoCard photo={photo} sizes="(max-width: 1024px) 85vw, 400px" />
+            <li key={photo.src}>
+              <PhotoCard photo={photo} sizes="(max-width: 640px) 90vw, 400px" />
             </li>
           ))}
         </ul>
-
       </div>
     </section>
   );

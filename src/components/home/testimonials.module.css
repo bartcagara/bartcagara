@@ -226,7 +226,15 @@
 /* The proof wall: each card as tall as its own text. */
 .wallSlot {
   --row-height: 0px;
+  width: 100%;
+  min-width: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+.wallSlot .card,
+.wallSlot .endorser,
+.wallSlot .endorser > * {
+  min-width: 0;
 }
 
 .wallSlot .card {

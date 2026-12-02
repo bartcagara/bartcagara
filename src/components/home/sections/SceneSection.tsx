@@ -12,7 +12,7 @@ import type { SceneSectionProps } from "@/components/home/types";
 export function SceneSection({ content }: SceneSectionProps) {
   return (
     <section id="you" className="bg-gray-50 text-bleu-nuit border-t-2 border-bleu-nuit" aria-labelledby="scene-title">
-      <div className="max-w-7xl mx-auto lg:px-12 lg:py-28 lg:grid lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-20 lg:items-center">
+      <div className="max-w-7xl mx-auto lg:px-12 lg:py-28 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16 xl:gap-20 lg:items-center">
         <div className="px-6 pt-16 pb-12 lg:p-0">
           <SectionBadge>{content.label}</SectionBadge>
           <h2 id="scene-title" className="heading-section">
@@ -31,17 +31,17 @@ export function SceneSection({ content }: SceneSectionProps) {
           </p>
         </div>
 
-        <figure className="px-6 pb-16 lg:p-0 lg:justify-self-end">
+        <figure className="px-6 pb-16 lg:p-0">
           <figcaption className="mb-4 text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">
             {content.message.caption}
           </figcaption>
-          <div className="w-[280px] lg:w-[340px] border-2 border-bleu-nuit shadow-brutal-md bg-[#0b141a]">
+          <div className="w-full max-w-[720px] lg:max-w-none border-2 border-bleu-nuit shadow-brutal-md bg-[#0b141a]">
             <Image
               src={content.message.image}
               alt={content.message.alt}
               width={777}
               height={943}
-              sizes="(max-width: 1024px) 280px, 340px"
+              sizes="(max-width: 1024px) 90vw, 340px"
               className="block w-full h-auto"
             />
           </div>

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { SectionBadge } from "@/components/ui/SectionBadge";
 import { YouTubeLite } from "@/components/home/YouTubeLite";
 import { TestimonialWallCard } from "@/components/home/TestimonialsMarquee";
-import { SectionCTA } from "@/components/home/SectionCTA";
 import { PhotoCard } from "@/components/home/PhotoCard";
 import { CLIENT_INTERVIEWS } from "@/components/home/assets";
 import { TESTIMONIALS } from "@/data/testimonials";
@@ -20,7 +19,33 @@ type Captions = ProofSectionProps["content"]["captions"];
  * `closed(i)` says how item i shows before the button is pressed: "" shown,
  * "hidden" not shown, or a width-specific mix, so each screen size shows a
  * number that fills its rows (Bart, 2 Dec: no lone photo on a phone row).
+ * For "columns", `heights` (each item's height per unit of width) lets the
+ * opened group fill whichever column is shortest, so the columns end level
+ * instead of one hanging far below the others (Bart, 2 Dec).
  */
+
+/**
+ * Item indexes per column. The first item of each column keeps its place at
+ * the top (the ones you saw before opening); the rest go longest first into
+ * whichever column is shortest, so the columns end as level as they can.
+ */
+function balance(heights: number[], cols: number): number[][] {
+  const out: number[][] = Array.from({ length: cols }, () => []);
+  const sum = new Array(cols).fill(0);
+  const gap = 0.07; // the gap between cards, as a share of the column width
+  const place = (i: number) => {
+    const c = sum.indexOf(Math.min(...sum));
+    out[c].push(i);
+    sum[c] += heights[i] + gap;
+  };
+  heights.slice(0, cols).forEach((_, i) => place(i));
+  heights
+    .map((h, i) => [h, i] as const)
+    .slice(cols)
+    .sort((a, b) => b[0] - a[0])
+    .forEach(([, i]) => place(i));
+  return out;
+}
 function Group({
   id,
   caption,
@@ -28,6 +53,7 @@ function Group({
   closed,
   layout,
   captions,
+  heights,
 }: {
   id: string;
   caption: string;
@@ -35,6 +61,7 @@ function Group({
   closed: (i: number) => string;
   layout: "grid" | "grid4" | "columns";
   captions: Captions;
+  heights?: number[];
 }) {
   const [open, setOpen] = useState(false);
   const hasMore = items.some((_, i) => closed(i) !== "");
@@ -43,16 +70,34 @@ function Group({
       ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
       : layout === "grid"
       ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-      : "columns-1 sm:columns-2 lg:columns-3 gap-6 [&>*]:mb-6 [&>*]:break-inside-avoid";
+      : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-start";
+  const h = heights ?? items.map(() => 1);
+  const columns = (cols: number, show: string) => (
+    <div className={`${show} gap-6 items-start`}>
+      {balance(h, cols).map((col, c) => (
+        <div key={c} className="flex-1 min-w-0 flex flex-col gap-6">
+          {col.map((i) => <div key={i} className="min-w-0">{items[i]}</div>)}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div className="mt-14 first:mt-0">
       <p className="text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">{caption}</p>
-      <div id={id} className={`mt-5 ${listClass}`}>
-        {items.map((item, i) => (
-          <div key={i} className={open ? "" : closed(i)}>{item}</div>
-        ))}
-      </div>
+      {open && layout === "columns" ? (
+        <div id={id} className="mt-5">
+          {columns(1, "flex sm:hidden")}
+          {columns(2, "hidden sm:flex lg:hidden")}
+          {columns(3, "hidden lg:flex")}
+        </div>
+      ) : (
+        <div id={id} className={`mt-5 ${listClass}`}>
+          {items.map((item, i) => (
+            <div key={i} className={`min-w-0 ${open ? "" : closed(i)}`}>{item}</div>
+          ))}
+        </div>
+      )}
       {hasMore && (
         <button
           type="button"
@@ -107,10 +152,9 @@ export function ProofSection({ content }: ProofSectionProps) {
           <Group id="proof-videos" caption={c.videos} items={videos} closed={(i) => (i < 4 ? "" : "hidden")} layout="grid4" captions={c} />
           <Group id="proof-photos" caption={c.photos} items={photos} closed={(i) => (i < 3 ? "" : i === 3 ? "lg:hidden" : "hidden")} layout="grid" captions={c} />
           <Group id="proof-linkedin" caption={c.linkedin} items={recommendations} closed={(i) => (i < 3 ? "" : i === 3 ? "hidden sm:block lg:hidden" : "hidden")} layout="columns" captions={c} />
-          <Group id="proof-messages" caption={c.messages} items={messages} closed={(i) => (i < 2 || i === 3 ? "" : i === 2 ? "lg:hidden" : "hidden")} layout="columns" captions={c} />
+          <Group id="proof-messages" caption={c.messages} items={messages} closed={(i) => (i < 2 || i === 3 ? "" : i === 2 ? "lg:hidden" : "hidden")} layout="columns" captions={c} heights={content.messages.map((m) => m.height / m.width)} />
         </div>
 
-        <SectionCTA />
       </div>
     </section>
   );

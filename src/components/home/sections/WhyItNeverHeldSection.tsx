@@ -10,7 +10,7 @@ import type { WhyItNeverHeldSectionProps } from "@/components/home/types";
 export function WhyItNeverHeldSection({ content }: WhyItNeverHeldSectionProps) {
   return (
     <section id="why" className="bg-bleu-nuit text-white" aria-labelledby="why-title">
-      <div className="max-w-7xl mx-auto px-6 py-16 lg:px-12 lg:py-28 lg:grid lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-x-20 lg:items-center">
+      <div className="max-w-7xl mx-auto px-6 py-16 lg:px-12 lg:py-28 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-16 xl:gap-x-20 lg:items-center">
         <div className="lg:col-start-1 lg:row-start-1">
           <SectionBadge variant="light">{content.label}</SectionBadge>
           <h2 id="why-title" className="heading-section">
@@ -25,10 +25,10 @@ export function WhyItNeverHeldSection({ content }: WhyItNeverHeldSectionProps) {
           <p className="mt-10 text-statement">{content.closing}</p>
         </div>
 
-        <figure className="mt-12 lg:mt-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center lg:justify-self-end">
+        <figure className="mt-12 lg:mt-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
           <figcaption className="mb-4 text-sm font-bold uppercase tracking-[-0.02em] text-white/70">{content.message.caption}</figcaption>
-          <div className="border-2 border-white shadow-[3px_3px_0_0_var(--bleu-accent)] max-w-[440px]">
-            <Image src={content.message.image} alt={content.message.alt} width={content.message.width} height={content.message.height} sizes="(max-width: 1024px) 100vw, 440px" className="block w-full h-auto" />
+          <div className="border-2 border-white shadow-[3px_3px_0_0_var(--bleu-accent)] w-full max-w-[720px] lg:max-w-none">
+            <Image src={content.message.image} alt={content.message.alt} width={content.message.width} height={content.message.height} sizes="(max-width: 1024px) 90vw, 400px" className="block w-full h-auto" />
           </div>
         </figure>
       </div>
