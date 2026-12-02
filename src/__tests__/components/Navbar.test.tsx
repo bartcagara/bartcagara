@@ -28,7 +28,7 @@ describe('Navbar', () => {
   it('renders the booking CTA button', () => {
     render(<Navbar />);
     // Get all Book Restart Audit buttons (desktop and mobile)
-    const bookCallButtons = screen.getAllByText('Book a free call');
+    const bookCallButtons = screen.getAllByText('Book free audit');
     expect(bookCallButtons.length).toBeGreaterThan(0);
   });
 
