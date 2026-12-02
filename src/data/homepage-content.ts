@@ -168,7 +168,7 @@ export const HOMEPAGE_CONTENT = {
       { question: "I'll start when things calm down.", answer: "They won't. There's always another launch, another trip, another quarter. That's why we start now: a plan built in a busy week works in every week after it. It takes 2 to 4 short training sessions and one call with me a week." },
       { question: "I travel constantly. How does this work on the road?", answer: "Travel is where most plans fall apart, so it's built in from day one. Every workout has a hotel version, and you snap a photo of any menu in the Stack app to know what to order. We plan each trip on our call before you leave, so you come home on track, not starting over." },
       { question: "Am I too old for this?", answer: "No. Most of the men I coach are 35 to 55. If you played sports, your body remembers, and it comes back faster than you think. Bad back or knee? I build the training around it. And halfway through we test your blood work and adjust to what it shows." },
-      { question: "What does it cost?", answer: "It's a serious investment, and it should be: it's the last one you'll make on this. You'll get the exact number on the call, once we both know it's the right fit." },
+      { question: "What does it cost?", answer: "It starts at $290 a week. It's a serious investment, and it should be: it's the last one you'll make on this. You'll get your exact number on the call." },
       { question: "What happens on the Restart Audit?", answer: "45 minutes on a video call, just you and me. You tell me the whole story, and I'll show you what keeps ending your restarts and how to make this one your last. If I'm not the right coach for you, I'll tell you." },
     ],
   },
@@ -305,26 +305,4 @@ export const HOMEPAGE_CONTENT = {
     submitLabel: "Get the Brief",
   },
 
-  objections: [
-    {
-      question: "I've tried fitness programs before. They never stick.",
-      answer: "Because they handed you a plan and never asked why the last three failed. The reason you quit is specific, findable, and it was never discipline. Finding it is half of what the Restart Audit does.",
-    },
-    {
-      question: "I don't have time for a 6-month commitment.",
-      answer: "You're already spending the time. The calculating, the renegotiating every meal, the starting over — that's the expensive version. This replaces it with a few hours a week and a plan that fits the calendar you actually have.",
-    },
-    {
-      question: "I travel constantly. How does this work on the road?",
-      answer: "A big chunk of Phase 2 is Travel-Proofing. Restaurants, airports, hotel gyms. One of my clients is a CFO who travels every month and spends a few days in a hotel each time. We turned his training into a 25-minute routine for the hotel gym's limited equipment, and he got to 12.7% body fat after 20 years of poor eating.",
-    },
-    {
-      question: "What does it cost?",
-      answer: "It's a serious investment. We talk exact numbers on the call, once I know what you actually need. If you're shopping for the cheapest way to lose weight, this isn't it. If you're done restarting, it is.",
-    },
-    {
-      question: "What actually happens on the Restart Audit?",
-      answer: "45 minutes, you and me. Tell me the whole story, and I'll give you my honest read on what it takes to make this your last restart. If we're a fit, I'll tell you. If we're not, I'll tell you that too.",
-    },
-  ],
 } as const;

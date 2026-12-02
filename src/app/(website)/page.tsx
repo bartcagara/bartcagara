@@ -64,12 +64,12 @@ const businessJsonLd = {
   "priceRange": "$$$$"
 };
 
-// FAQPage structured data sourced from the live "WHAT'S STOPPING YOU?" section
-// so the JSON-LD always matches the on-page copy verbatim
+// FAQPage structured data from the page's own questions section ("What men
+// ask before they book"), so search shows exactly what the page says
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": HOMEPAGE_CONTENT.objections.map((item) => ({
+  "mainEntity": HOMEPAGE_CONTENT.questions.items.map((item) => ({
     "@type": "Question",
     "name": item.question,
     "acceptedAnswer": {
