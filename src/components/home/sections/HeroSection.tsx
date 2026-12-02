@@ -38,7 +38,7 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
               </>
             )}
           </span>
-          <TiltedLabel className="bg-gray-50 text-bleu-nuit !px-3 py-1 lg:!px-5 lg:py-1.5" widthClassName="mx-auto w-fit mt-2 whitespace-nowrap">
+          <TiltedLabel className="bg-gray-50 text-bleu-nuit !px-[0.22em] pt-[0.05em] pb-[0.02em] leading-[0.95]" widthClassName="mx-auto w-fit mt-[0.2em] whitespace-nowrap">
             {content.highlightedText}
           </TiltedLabel>
         </h1>
