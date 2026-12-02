@@ -82,7 +82,7 @@ export interface FollowUpPhotosSectionProps {
     label: string;
     title: string;
     intro: string;
-    photos: readonly { src: string; alt: string }[];
+    photos: readonly { src: string; alt: string; name?: string; role?: string }[];
   };
 }
 
@@ -114,7 +114,7 @@ export interface ProofSectionProps {
     title: string;
     intro: string;
     captions: { videos: string; photos: string; linkedin: string; messages: string; more: string; less: string };
-    photos: readonly { src: string; alt: string }[];
+    photos: readonly { src: string; alt: string; name?: string; role?: string }[];
     messages: readonly { image: string; width: number; height: number; alt: string }[];
   };
 }

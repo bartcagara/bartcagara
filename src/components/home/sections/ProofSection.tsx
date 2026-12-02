@@ -6,6 +6,7 @@ import { SectionBadge } from "@/components/ui/SectionBadge";
 import { YouTubeLite } from "@/components/home/YouTubeLite";
 import { TestimonialWallCard } from "@/components/home/TestimonialsMarquee";
 import { SectionCTA } from "@/components/home/SectionCTA";
+import { PhotoCard } from "@/components/home/PhotoCard";
 import { CLIENT_INTERVIEWS } from "@/components/home/assets";
 import { TESTIMONIALS } from "@/data/testimonials";
 import type { ProofSectionProps } from "@/components/home/types";
@@ -80,9 +81,7 @@ export function ProofSection({ content }: ProofSectionProps) {
   ));
 
   const photos = content.photos.map((p) => (
-    <div key={p.src} className="border-2 border-bleu-nuit shadow-brutal-md bg-white">
-      <Image src={p.src} alt={p.alt} width={940} height={788} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 380px" className="block w-full h-auto" />
-    </div>
+    <PhotoCard key={p.src} photo={p} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 380px" />
   ));
 
   const recommendations = TESTIMONIALS.map((t) => <TestimonialWallCard key={t.id} item={t} />);

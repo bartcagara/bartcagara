@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { PhotoCard } from "@/components/home/PhotoCard";
 import { ScrollArrows, useScrollArrows } from "@/components/home/ScrollArrows";
 import { SectionBadge } from "@/components/ui/SectionBadge";
 import type { FollowUpPhotosSectionProps } from "@/components/home/types";
@@ -33,9 +33,7 @@ export function FollowUpPhotosSection({ content }: FollowUpPhotosSectionProps) {
         >
           {content.photos.map((photo) => (
             <li key={photo.src} className="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-auto">
-              <div className="border-2 border-bleu-nuit shadow-brutal-md bg-white">
-                <Image src={photo.src} alt={photo.alt} width={940} height={788} sizes="(max-width: 1024px) 85vw, 400px" className="block w-full h-auto" />
-              </div>
+              <PhotoCard photo={photo} sizes="(max-width: 1024px) 85vw, 400px" />
             </li>
           ))}
         </ul>

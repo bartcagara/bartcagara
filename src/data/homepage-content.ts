@@ -57,9 +57,9 @@ export const HOMEPAGE_CONTENT = {
     title: "Former athletes looking like themselves again.",
     intro: "Like you, they thought they knew what they were doing, until work, travel or stress got in the way.",
     photos: [
-      { src: "/images/transformations/transformation-1.5bfd0f8b.webp", alt: "Client before and after 24 weeks: leaner, with an athletic build" },
-      { src: "/images/transformations/transformation-3.3dba0b99.webp", alt: "Client before and after 24 weeks: a flatter midsection and an athletic frame" },
-      { src: "/images/transformations/transformation-10.219622d2.webp", alt: "Client's back before and after 24 weeks: leaner and more muscular" },
+      { src: "/images/transformations/transformation-1.5bfd0f8b.webp", alt: "Client before and after 24 weeks: leaner, with an athletic build", name: "Drew, 41", role: "Business owner" },
+      { src: "/images/transformations/transformation-3.3dba0b99.webp", alt: "Client before and after 24 weeks: a flatter midsection and an athletic frame", name: "David, 45", role: "Entrepreneur" },
+      { src: "/images/transformations/transformation-10.219622d2.webp", alt: "Client's back before and after 24 weeks: leaner and more muscular", name: "Mark, 35", role: "Sr. Director of Acquisitions" },
     ],
   },
 
@@ -136,13 +136,13 @@ export const HOMEPAGE_CONTENT = {
       less: "See less",
     },
     photos: [
-      { src: "/images/transformations/transformation-2.e76c02cb.webp", alt: "Client before and after, a 14-month change: visible abs and an athletic build" },
-      { src: "/images/transformations/transformation-9.22cefe81.webp", alt: "Client before and after, 24 weeks: major fat loss and visible muscle" },
-      { src: "/images/transformations/transformation-4.78a59bb2.webp", alt: "Client before and after, 16 weeks: a leaner, more defined torso" },
-      { src: "/images/transformations/transformation-6.023fe291.webp", alt: "Client before and after, 12 weeks: a slimmer waist and athletic build" },
-      { src: "/images/transformations/transformation-8.dc35624c.webp", alt: "Client before and after, 12 weeks: a flatter stomach and athletic shape" },
-      { src: "/images/transformations/transformation-5.64f8cd6f.webp", alt: "Client before and after, 4 weeks: early fat loss and a tighter waist" },
-      { src: "/images/transformations/transformation-7.b6909640.webp", alt: "Client before and after, 4 weeks: leaner and more defined" },
+      { src: "/images/transformations/transformation-2.e76c02cb.webp", alt: "Client before and after, a 14-month change: visible abs and an athletic build", name: "Matt", role: "Head of Revenue Enablement" },
+      { src: "/images/transformations/transformation-9.22cefe81.webp", alt: "Client before and after, 24 weeks: major fat loss and visible muscle", name: "Arthur", role: "Director of Engineering" },
+      { src: "/images/transformations/transformation-4.78a59bb2.webp", alt: "Client before and after, 16 weeks: a leaner, more defined torso", name: "MJ", role: "Co-founder" },
+      { src: "/images/transformations/transformation-6.023fe291.webp", alt: "Client before and after, 12 weeks: a slimmer waist and athletic build", name: "Robbert", role: "Fractional CEO" },
+      { src: "/images/transformations/transformation-8.dc35624c.webp", alt: "Client before and after, 12 weeks: a flatter stomach and athletic shape", name: "Matt", role: "Founder & CEO" },
+      { src: "/images/transformations/transformation-5.64f8cd6f.webp", alt: "Client before and after, 4 weeks: early fat loss and a tighter waist", name: "Robert", role: "Business owner" },
+      { src: "/images/transformations/transformation-7.b6909640.webp", alt: "Client before and after, 4 weeks: leaner and more defined", name: "Stan", role: "Performance Director" },
     ],
     messages: [
       { image: "/images/testimonials/dm-25.webp", width: 632, height: 1100, alt: "A client's video of his own back: lats grew, a V-taper now. He writes: first time I am seeing it. Unbelievable." },
