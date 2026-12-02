@@ -55,7 +55,7 @@ export const HOMEPAGE_CONTENT = {
   followUp: {
     label: "The results",
     title: "Former athletes looking like themselves again.",
-    intro: "They could all lose the weight before. Each time, work, travel or stress brought it back.",
+    intro: "Like you, they thought they knew what they were doing, until work, travel or stress got in the way.",
     photos: [
       { src: "/images/transformations/transformation-1.5bfd0f8b.webp", alt: "Client before and after 24 weeks: leaner, with an athletic build", name: "Drew, 41", role: "Business owner" },
       { src: "/images/transformations/transformation-3.3dba0b99.webp", alt: "Client before and after 24 weeks: a flatter midsection and an athletic frame", name: "David, 45", role: "Entrepreneur" },
