@@ -34,7 +34,7 @@ const QuizInviteSection = dynamic(() => import("@/components/home/sections").the
 });
 
 const CoachSection = dynamic(() => import("@/components/home/sections").then(mod => ({ default: mod.CoachSection })), {
-  loading: () => <SectionSkeleton bgColor="bg-gray-50" />
+  loading: () => <SectionSkeleton bgColor="bg-bleu-fumee" />
 });
 
 const QuestionsSection = dynamic(() => import("@/components/home/sections").then(mod => ({ default: mod.QuestionsSection })), {
@@ -119,11 +119,11 @@ export default function Home() {
         </ErrorBoundary>
 
         <ErrorBoundary>
-          <CoachSection content={{ ...HOMEPAGE_CONTENT.about, ...HOMEPAGE_CONTENT.coach }} />
+          <TheProgramSection content={HOMEPAGE_CONTENT.theProgram} />
         </ErrorBoundary>
 
         <ErrorBoundary>
-          <TheProgramSection content={HOMEPAGE_CONTENT.theProgram} />
+          <CoachSection content={{ ...HOMEPAGE_CONTENT.about, ...HOMEPAGE_CONTENT.coach }} />
         </ErrorBoundary>
 
         {/* 4. THE RESULTS */}

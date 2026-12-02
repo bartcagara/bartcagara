@@ -42,7 +42,7 @@ export const HOMEPAGE_CONTENT = {
     moments: "Maybe it was blood work worse than last year, a friend your age who didn't make it, or a photo you didn't know was being taken.",
     paragraphs: [
       "Meanwhile your kids are calling you into the pool, and you're working out how to get your shirt off without anyone noticing you've gotten a little fluffy.",
-      "You played sports, and the body just worked. Then the business took off and took your health with it. You've lost the weight more than once, but every tough stretch at work brought it all back.",
+      "You played sports, and the body just worked. Then the business took off and took your health with it. You've lost the weight more than once, usually starting in January, but every tough stretch at work brought it all back.",
     ],
     closing: "This time, I'm guessing you're not just sick of it. You're worried.",
     message: {
@@ -55,7 +55,7 @@ export const HOMEPAGE_CONTENT = {
   followUp: {
     label: "The results",
     title: "Former athletes looking like themselves again.",
-    intro: "Like you, they thought they knew what they were doing, until work, travel or stress got in the way.",
+    intro: "They could all lose the weight before. Each time, work, travel or stress brought it back.",
     photos: [
       { src: "/images/transformations/transformation-1.5bfd0f8b.webp", alt: "Client before and after 24 weeks: leaner, with an athletic build", name: "Drew, 41", role: "Business owner" },
       { src: "/images/transformations/transformation-3.3dba0b99.webp", alt: "Client before and after 24 weeks: a flatter midsection and an athletic frame", name: "David, 45", role: "Entrepreneur" },
@@ -66,11 +66,13 @@ export const HOMEPAGE_CONTENT = {
   why: {
     label: "The pattern",
     title: "Every plan you tried needed a calm week.",
-    allIn: "So whenever you got one, you went all in: daily workouts and perfectly clean eating, with no idea how to build muscle and keep it.",
+    allIn: "So whenever you got one, you went all in: daily workouts and perfectly clean eating.",
     message: {
-      caption: "Back at an old weight, now with muscle",
-      image: "/images/testimonials/dm-4-c.webp",
-      alt: "A client's message: he can't remember the last time he weighed this much, but he looked nothing like this back then. Zero muscle the last time, at least 7 to 10 years ago.",
+      caption: "Four days, two nights out",
+      image: "/images/testimonials/dm-23-c.webp",
+      width: 1127,
+      height: 454,
+      alt: "A client's message: 1.7 lbs down in four days of eating, including two nights out.",
     },
     trip: "Then one client dinner turned into four days off the rails, and you were back where you started.",
     closing: "What works is knowing your body well enough to adjust anywhere, not another calm-week plan.",
@@ -98,7 +100,7 @@ export const HOMEPAGE_CONTENT = {
 
   theProgram: {
     label: "The program",
-    title: "In six months, you're a new man.",
+    title: "Six months, then you never start over again.",
     intro: "Founder Athlete OS runs in three phases. Each one gets you closer to a body you're proud of, and to keeping it without me.",
     phases: [
       { number: "01", weeks: "Weeks 1–4", name: "The Reset", text: "We find what ended every attempt before and fix it at the source. You eat food you like, train two to four times a week, and the weight starts moving.", win: "Up to 10 lbs down, and your energy back." },
@@ -147,10 +149,10 @@ export const HOMEPAGE_CONTENT = {
     messages: [
       { image: "/images/testimonials/dm-25.webp", width: 632, height: 1100, alt: "A client's video of his own back: lats grew, a V-taper now. He writes: first time I am seeing it. Unbelievable." },
       { image: "/images/testimonials/dm-24-c.webp", width: 677, height: 1006, alt: "A client's message: the biggest shift has been mental. He feels hopeful where he felt hopeless, and in control of his eating." },
-      { image: "/images/testimonials/dm-1-c.webp", width: 533, height: 1098, alt: "A client's report from his first long business trip on the program: 5 days, 10 to 12 hour workdays, a 5 hour time difference, 3 workouts in a limited gym, and he lost half a kilo." },
       { image: "/images/testimonials/dm-3-c.webp", width: 661, height: 522, alt: "A client's message: you truly changed my life, man. I'm not the same guy anymore, and I'm happier and more confident because of it." },
+      { image: "/images/testimonials/dm-1-c.webp", width: 533, height: 1098, alt: "A client's report from his first long business trip on the program: 5 days, 10 to 12 hour workdays, a 5 hour time difference, 3 workouts in a limited gym, and he lost half a kilo." },
       { image: "/images/testimonials/dm-21-c.webp", width: 694, height: 742, alt: "A client's message from a ski holiday: better core stability, 8 kg lighter than last time, healthier dishes when eating out, the wine fitted in his calories." },
-      { image: "/images/testimonials/dm-23-c.webp", width: 1127, height: 454, alt: "A client's message: 1.7 lbs down in four days of eating, including two nights out." },
+      { image: "/images/testimonials/dm-4-c.webp", width: 1295, height: 662, alt: "A client's message: he can't remember the last time he weighed this much, but he looked nothing like this back then. Zero muscle the last time, at least 7 to 10 years ago." },
       { image: "/images/testimonials/dm-26-c.webp", width: 601, height: 1100, alt: "A client's message: his best round of golf this calendar year, hitting 100 percent of fairways." },
       { image: "/images/testimonials/dm-19.webp", width: 912, height: 1100, alt: "A client's message comparing his measurements now with the last time he weighed the same: his waist is about 3 inches smaller." },
       { image: "/images/testimonials/dm-16-c.webp", width: 659, height: 360, alt: "A client's message: feeling in the groove, exercise is just part of his day now." },
@@ -165,7 +167,7 @@ export const HOMEPAGE_CONTENT = {
     title: "What men ask before they book.",
     items: [
       { question: "I've tried programs before. They never stick.", answer: "Because they were built for someone else's life and held together by someone checking on you. When the checking stopped, so did you. Here, everything is built around your week: the food you already like, restaurants included, 2 to 4 short training sessions, a version for every hotel. We talk every week and fix what isn't working, and by month six you run it without me." },
-      { question: "I'll start when things calm down.", answer: "They won't. There's always another launch, another trip, another quarter. That's why we start now: a plan built in a busy week works in every week after it. It takes 2 to 4 short training sessions and one call with me a week." },
+      { question: "I'll start when things calm down.", answer: "They won't. There's always another launch, another trip, another quarter. That's why we start now: a plan built in a busy week works in every week after it." },
       { question: "I travel constantly. How does this work on the road?", answer: "Travel is where most plans fall apart, so it's built in from day one. Every workout has a hotel version, and you snap a photo of any menu in the Stack app to know what to order. We plan each trip on our call before you leave, so you come home on track, not starting over." },
       { question: "Am I too old for this?", answer: "No. Most of the men I coach are 35 to 55. If you played sports, your body remembers, and it comes back faster than you think. Bad back or knee? I build the training around it. And halfway through we test your blood work and adjust to what it shows." },
       { question: "What does it cost?", answer: "It starts at $290 a week. It's a serious investment, and it should be: it's the last one you'll make on this. You'll get your exact number on the call." },
@@ -280,7 +282,7 @@ export const HOMEPAGE_CONTENT = {
       "By the time I finished college, the athlete in me was long gone.",
       "What came after was a string of failed businesses and diets that left me stuck in a body I wasn't proud of.",
       "So I took a job at a fitness startup, and surrounded by coaches and nutritionists, I rebuilt myself.",
-      "I got hooked, started my own coaching business, and since 2019 I've coached over 50 founders. These days I also run Stack, a fitness app for coaches and their clients. And I'm a proud father of this little guy standing next to me.",
+      "I got hooked, started my own coaching business, and since 2019 I've coached over 50 founders. I also built Stack, the app you'll use in the program. And I'm a proud father of this little guy standing next to me.",
       "Coaching men with constant stress and travel taught me that fitness can't take over your life. It has to stay out of the way, so you can execute without worrying your body is falling apart.",
       "**That's how I make sure this is your last restart.**",
       "P.S. Not big on shirtless selfies, but {{transformation-link|here's my before and after}}.",
@@ -292,7 +294,7 @@ export const HOMEPAGE_CONTENT = {
   finalCta: {
     label: "The decision",
     title: "Make this the last restart.",
-    intro: "Six months from now, your business will be further along. Will your body? You know how this goes if nothing changes. You've restarted enough times. If that sits wrong, let's talk.",
+    intro: "January comes and goes, and there's nothing to restart. Pick a time below. You tell me the whole story, and I'll show you what keeps ending your restarts and how to make this one your last. If I'm not the right coach for you, I'll tell you.",
   },
 
   briefing: {

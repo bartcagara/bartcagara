@@ -1,12 +1,18 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { SectionBadge } from "@/components/ui/SectionBadge";
+import { SectionCTA } from "@/components/home/SectionCTA";
 import type { RealReasonSectionProps } from "@/components/home/types";
 
 /**
  * "The real reason": a pattern interrupt. Forget the weight; why is he really
  * doing this? Real client messages answer, each captioned with the reason.
  * `crop` shows only the top of a tall screenshot (in the image's own pixels).
- * Phone: one message after another. Desktop: the three short messages in a row, the two long ones under the first two.
+ * Phone: the first three, the other three behind "See more" (Fable, 2 Dec:
+ * six full messages ran three screens). Desktop: all six, two rows of three.
+ * The booking button follows the closing line.
  */
 type ReasonItem = RealReasonSectionProps["content"]["reasons"][number];
 
@@ -32,6 +38,7 @@ function Reason({ reason }: { reason: ReasonItem }) {
 }
 
 export function RealReasonSection({ content }: RealReasonSectionProps) {
+  const [open, setOpen] = useState(false);
   return (
     <section id="real-reason" className="bg-bleu-fumee text-bleu-nuit border-t-2 border-bleu-nuit" aria-labelledby="real-reason-title">
       <div className="max-w-7xl mx-auto px-6 py-16 lg:px-12 lg:py-28">
@@ -48,15 +55,27 @@ export function RealReasonSection({ content }: RealReasonSectionProps) {
             <Reason key={reason.image} reason={reason} />
           ))}
         </ul>
-        <ul className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-10 lg:items-start" aria-label="More reasons, in their own messages">
+        <ul id="more-reasons" className={`mt-12 gap-12 lg:grid lg:grid-cols-3 lg:gap-10 lg:items-start ${open ? "grid" : "hidden"}`} aria-label="More reasons, in their own messages">
           {content.reasons.slice(3).map((reason) => (
             <Reason key={reason.image} reason={reason} />
           ))}
         </ul>
+        {!open && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-controls="more-reasons"
+            aria-expanded={open}
+            className="lg:hidden mt-10 inline-flex items-center justify-center h-12 px-6 border-2 border-bleu-nuit bg-white text-bleu-nuit font-black uppercase tracking-tight text-sm shadow-[3px_3px_0_0_var(--bleu-accent)] hover:bg-bleu-fumee transition-colors"
+          >
+            See more
+          </button>
+        )}
 
         <p className="mt-12 lg:mt-16 max-w-[720px] text-statement">
           {content.closing}
         </p>
+        <SectionCTA />
       </div>
     </section>
   );

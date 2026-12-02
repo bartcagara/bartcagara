@@ -51,12 +51,11 @@ export function CoachSection({ content }: CoachSectionProps) {
       <div className="relative aspect-[2/3] border-2 border-bleu-nuit shadow-brutal-md bg-white">
         <Image src={content.imageSrc} alt={content.imageAlt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 480px" />
       </div>
-      <figcaption className="mt-4 text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">{content.credentials.join(" · ")}</figcaption>
     </figure>
   );
 
   return (
-    <section id="about" className="bg-gray-50 text-bleu-nuit border-t-2 border-bleu-nuit" aria-labelledby="about-title">
+    <section id="about" className="bg-bleu-fumee text-bleu-nuit border-t-2 border-bleu-nuit" aria-labelledby="about-title">
       <div className="max-w-7xl mx-auto px-6 py-16 lg:px-12 lg:py-28 lg:grid lg:grid-cols-[480px_minmax(0,1fr)] lg:gap-20 lg:items-start">
         <div className="hidden lg:block lg:sticky lg:top-28">
           <SectionBadge>{content.label}</SectionBadge>

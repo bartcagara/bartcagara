@@ -11,7 +11,7 @@ import type { SceneSectionProps } from "@/components/home/types";
  */
 export function SceneSection({ content }: SceneSectionProps) {
   return (
-    <section id="you" className="bg-gray-50 text-bleu-nuit" aria-labelledby="scene-title">
+    <section id="you" className="bg-gray-50 text-bleu-nuit border-t-2 border-bleu-nuit" aria-labelledby="scene-title">
       <div className="max-w-7xl mx-auto lg:px-12 lg:py-28 lg:grid lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-20 lg:items-center">
         <div className="px-6 pt-16 pb-12 lg:p-0">
           <SectionBadge>{content.label}</SectionBadge>

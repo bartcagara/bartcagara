@@ -91,7 +91,7 @@ export interface WhyItNeverHeldSectionProps {
     label: string;
     title: string;
     allIn: string;
-    message: { caption: string; image: string; alt: string };
+    message: { caption: string; image: string; width: number; height: number; alt: string };
     trip: string;
     closing: string;
   };
