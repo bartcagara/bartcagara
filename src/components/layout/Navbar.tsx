@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { lockBodyScroll, unlockBodyScroll } from "@/lib/scroll-lock";
+import { BOOK_BUTTON } from "@/data/homepage-content";
 
 /**
  * The site header: navy, the BC mark on the left.
@@ -17,7 +18,6 @@ const LINKS = [
   { href: "/#program", label: "The Program" },
   { href: "/#proof", label: "Client Wins" },
   { href: "/#about", label: "Your Coach" },
-  { href: "/quiz", label: "The 4 Restart Types" },
 ] as const;
 
 export const Navbar = memo(() => {
@@ -75,7 +75,11 @@ export const Navbar = memo(() => {
         </div>
 
         <div className="hidden lg:block">
-          <CTAButton cal size="sm" variant="light">Book Restart Audit</CTAButton>
+          <CTAButton cal size="sm" variant="light">{BOOK_BUTTON}</CTAButton>
+        </div>
+
+        <div className="lg:hidden ml-auto -mr-2">
+          <CTAButton cal size="sm" variant="light" icon={false} className="!h-9 !px-3 !text-xs">{BOOK_BUTTON}</CTAButton>
         </div>
 
         <button
@@ -113,7 +117,7 @@ export const Navbar = memo(() => {
           </ul>
           <div className="mt-10">
             <CTAButton cal variant="light" onClick={() => setIsMenuOpen(false)}>
-              Book Restart Audit
+              {BOOK_BUTTON}
             </CTAButton>
           </div>
         </div>

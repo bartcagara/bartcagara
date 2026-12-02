@@ -6,6 +6,8 @@ import styles from "./homepage.module.css";
 interface YouTubeLiteProps {
     videoId: string;
     title?: string;
+    /** Fill the parent's width at 16:9 (the proof grid) instead of the fixed size. */
+    fluid?: boolean;
 }
 
 /**
@@ -14,12 +16,13 @@ interface YouTubeLiteProps {
  * view), loads the full iframe only on user click
  * Saves ~300KB per video on initial page load
  */
-export function YouTubeLite({ videoId, title = "YouTube video" }: YouTubeLiteProps) {
+export function YouTubeLite({ videoId, title = "YouTube video", fluid = false }: YouTubeLiteProps) {
+    const size = fluid ? ` ${styles.youtubeFluid}` : "";
     const [isLoaded, setIsLoaded] = useState(false);
 
     if (isLoaded) {
         return (
-            <div className={styles.youtubeLite}>
+            <div className={`${styles.youtubeLite}${size}`}>
                 <iframe
                     src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
                     title={title}
@@ -34,7 +37,7 @@ export function YouTubeLite({ videoId, title = "YouTube video" }: YouTubeLitePro
     return (
         <button
             onClick={() => setIsLoaded(true)}
-            className={`${styles.youtubeLite} relative block p-0 bg-black cursor-pointer group overflow-hidden`}
+            className={`${styles.youtubeLite}${size} relative block p-0 bg-black cursor-pointer group overflow-hidden`}
             aria-label={`Play ${title}`}
         >
             <img

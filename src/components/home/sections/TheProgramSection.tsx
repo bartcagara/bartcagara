@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SectionCTA } from "@/components/home/SectionCTA";
 import { SectionBadge } from "@/components/ui/SectionBadge";
 import type { TheProgramSectionProps } from "@/components/home/types";
 
@@ -58,6 +59,7 @@ export function TheProgramSection({ content }: TheProgramSectionProps) {
             </div>
           </figure>
         </div>
+        <SectionCTA tone="dark" />
       </div>
     </section>
   );

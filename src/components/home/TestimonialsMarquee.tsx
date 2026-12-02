@@ -334,3 +334,22 @@ export function TestimonialSlides() {
         </>
     );
 }
+
+/**
+ * One card on its own, for the proof section's wall (Martin, 2 Dec: a wall
+ * you scroll down, not sideways rows). Same card as the slides; its height
+ * follows its text instead of the row's.
+ */
+export function TestimonialWallCard({ item }: { item: Testimonial }) {
+    const [expanded, setExpanded] = useState(false);
+    const noop = useCallback(() => {}, []);
+    return (
+        <div className={styles.wallSlot}>
+            {item.kind === "text" ? (
+                <TextCard item={item} expanded={expanded} onExpand={() => setExpanded(true)} tabbable />
+            ) : (
+                <VideoCard item={item} onPlayingChange={noop} tabbable />
+            )}
+        </div>
+    );
+}

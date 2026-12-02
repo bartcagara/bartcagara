@@ -87,3 +87,10 @@
         max-width: calc(100vw - 3rem);
     }
 }
+
+/* The proof grid: as wide as its column, 16:9. */
+.youtubeLite.youtubeFluid {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}

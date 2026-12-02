@@ -23,13 +23,12 @@ describe('Navbar', () => {
     expect(screen.getByText('Client Wins')).toBeInTheDocument();
     expect(screen.getByText('The Program')).toBeInTheDocument();
     expect(screen.getByText('Your Coach')).toBeInTheDocument();
-    expect(screen.getByText('The 4 Restart Types')).toBeInTheDocument();
   });
 
-  it('renders the Book Restart Audit CTA button', () => {
+  it('renders the booking CTA button', () => {
     render(<Navbar />);
     // Get all Book Restart Audit buttons (desktop and mobile)
-    const bookCallButtons = screen.getAllByText('Book Restart Audit');
+    const bookCallButtons = screen.getAllByText('Book a free call');
     expect(bookCallButtons.length).toBeGreaterThan(0);
   });
 

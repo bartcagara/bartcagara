@@ -48,13 +48,17 @@ export interface CTAButtonProps {
 
 export interface HeroSectionProps {
   content: {
+    size: "large" | "medium";
     headline: string;
     highlightedText: string;
+    lead: string;
     subheadline: string;
+    underlined: string;
     ctaText: string;
-    proof: { caption: string; image: string; alt: string };
-    logosLabel: string;
+    ctaNote: string;
   };
+  /** The client line that proves it held, under the button (optional). */
+  quote?: { text: string; caption: string; image: string; alt: string };
 }
 
 export interface ObjectionItem {
@@ -109,7 +113,7 @@ export interface ProofSectionProps {
     label: string;
     title: string;
     intro: string;
-    captions: { videos: string; photos: string; messages: string; linkedin: string };
+    captions: { videos: string; photos: string; linkedin: string; messages: string; more: string; less: string };
     photos: readonly { src: string; alt: string }[];
     messages: readonly { image: string; width: number; height: number; alt: string }[];
   };

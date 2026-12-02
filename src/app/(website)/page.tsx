@@ -97,17 +97,17 @@ export default function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
         {/* 1. HERO SECTION */}
-        <HeroSection content={HOMEPAGE_CONTENT.hero} />
+        <HeroSection content={HOMEPAGE_CONTENT.hero} quote={HOMEPAGE_CONTENT.heroQuote} />
 
         {/* TRUSTED BY */}
 
         {/* 2. THE DIAGNOSIS */}
         <ErrorBoundary>
-          <SceneSection content={HOMEPAGE_CONTENT.scene} />
+          <FollowUpPhotosSection content={HOMEPAGE_CONTENT.followUp} />
         </ErrorBoundary>
 
         <ErrorBoundary>
-          <FollowUpPhotosSection content={HOMEPAGE_CONTENT.followUp} />
+          <SceneSection content={HOMEPAGE_CONTENT.scene} />
         </ErrorBoundary>
 
         <ErrorBoundary>

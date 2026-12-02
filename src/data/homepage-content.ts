@@ -4,18 +4,36 @@
  * This ensures content integrity and makes updates instant
  */
 
+/** The booking button, everywhere on the site (hero, header, menu, between sections). */
+export const BOOK_BUTTON = "Book a free call";
+
+/**
+ * The hero (Bart, 2 Dec, after Martin's workshop and three Fable rounds): his
+ * newsletter line as the headline, the subhead that was already live. Martin's
+ * "Get your athlete body back. And keep it this time." was built beside it and
+ * not picked.
+ */
+const HERO = {
+  size: "large" as const,
+  headline: "Get in shape",
+  highlightedText: "one last time.",
+  lead: "",
+  subheadline: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off.",
+  underlined: "",
+  ctaText: BOOK_BUTTON,
+  ctaNote: "45-minute video call",
+};
+
+
 export const HOMEPAGE_CONTENT = {
-  hero: {
-    headline: "The founder's",
-    highlightedText: "last restart.",
-    subheadline: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off.",
-    ctaText: "Book Restart Audit",
-    proof: {
-      caption: "Client after eight days in Hawaii",
-      image: "/images/testimonials/dm-22-c.webp",
-      alt: "A client's message: eight days in Hawaii, breakfast buffets, one workout, and he gained nothing. He couldn't have done that before our work together 18 to 24 months ago.",
-    },
-    logosLabel: "Trusted by leaders from:",
+  hero: HERO,
+
+  /** The client line under the hero button: proof that it held. */
+  heroQuote: {
+    text: "I said I wanted you to be the last coach I ever needed. You totally delivered.",
+    caption: "Client, 18 months after we worked together",
+    image: "/images/testimonials/dm-22-c.webp",
+    alt: "A client's message: eight days in Hawaii, breakfast buffets, one workout, and he gained nothing. He couldn't have done that before our work together 18 to 24 months ago. He said he wanted Bart to be the last coach he ever needed, and Bart delivered.",
   },
 
   scene: {
@@ -112,8 +130,10 @@ export const HOMEPAGE_CONTENT = {
     captions: {
       videos: "On camera",
       photos: "Before and after",
-      messages: "Their messages",
       linkedin: "On LinkedIn",
+      messages: "Their messages",
+      more: "See more",
+      less: "See less",
     },
     photos: [
       { src: "/images/transformations/transformation-2.e76c02cb.webp", alt: "Client before and after, a 14-month change: visible abs and an athletic build" },
@@ -125,10 +145,10 @@ export const HOMEPAGE_CONTENT = {
       { src: "/images/transformations/transformation-7.b6909640.webp", alt: "Client before and after, 4 weeks: leaner and more defined" },
     ],
     messages: [
-      { image: "/images/testimonials/dm-3-c.webp", width: 661, height: 522, alt: "A client's message: you truly changed my life, man. I'm not the same guy anymore, and I'm happier and more confident because of it." },
       { image: "/images/testimonials/dm-25.webp", width: 632, height: 1100, alt: "A client's video of his own back: lats grew, a V-taper now. He writes: first time I am seeing it. Unbelievable." },
       { image: "/images/testimonials/dm-24-c.webp", width: 677, height: 1006, alt: "A client's message: the biggest shift has been mental. He feels hopeful where he felt hopeless, and in control of his eating." },
       { image: "/images/testimonials/dm-1-c.webp", width: 533, height: 1098, alt: "A client's report from his first long business trip on the program: 5 days, 10 to 12 hour workdays, a 5 hour time difference, 3 workouts in a limited gym, and he lost half a kilo." },
+      { image: "/images/testimonials/dm-3-c.webp", width: 661, height: 522, alt: "A client's message: you truly changed my life, man. I'm not the same guy anymore, and I'm happier and more confident because of it." },
       { image: "/images/testimonials/dm-21-c.webp", width: 694, height: 742, alt: "A client's message from a ski holiday: better core stability, 8 kg lighter than last time, healthier dishes when eating out, the wine fitted in his calories." },
       { image: "/images/testimonials/dm-23-c.webp", width: 1127, height: 454, alt: "A client's message: 1.7 lbs down in four days of eating, including two nights out." },
       { image: "/images/testimonials/dm-26-c.webp", width: 601, height: 1100, alt: "A client's message: his best round of golf this calendar year, hitting 100 percent of fairways." },

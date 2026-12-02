@@ -1,64 +1,101 @@
 import Image from "next/image";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { TiltedLabel } from "@/components/ui/TiltedLabel";
-import { TRUST_LOGOS } from "@/components/home/assets";
+import { HandUnderline } from "@/components/ui/HandUnderline";
 import type { HeroSectionProps } from "@/components/home/types";
 
 /**
- * The hero. One job: in five seconds he knows it's for him and what to press.
- * Phone: headline, one line, the button, then a real client message, then the
- * logos. Desktop: words on the left, the message on the right, logos under both.
+ * The hero: one statement, centred, with room around it (Bart, 2 Dec: "making
+ * a statement and letting it breathe"; layout from Fable's round). Four
+ * things only: the headline, who it's for, what it is, the button. The proof
+ * starts in the next section. Small text uses the site's caption style
+ * (Inter bold capitals), never a second font.
+ * `size` "large" is for a short headline that can be set huge; "medium" for
+ * a longer one that must fit a phone.
  */
-export function HeroSection({ content }: HeroSectionProps) {
+export function HeroSection({ content, quote }: HeroSectionProps) {
+  const large = content.size === "large";
+  const [line1, line2] = large ? [content.headline, ""] : splitHeadline(content.headline);
   return (
     <section className="bg-bleu-nuit text-white overflow-hidden" aria-label="Hero">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-14 lg:pt-44 lg:pb-20">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 items-center">
-          <div>
-            <h1 className="font-black tracking-[-0.04em] leading-[0.95] text-[clamp(2.75rem,1.6rem+6vw,6rem)]">
-              {content.headline}
-              <br />
-              <TiltedLabel className="bg-gray-50 text-bleu-nuit" widthClassName="w-max mt-2">{content.highlightedText}</TiltedLabel>
-            </h1>
-            <p className="mt-8 lg:mt-10 text-body text-white/80 max-w-[30em] text-pretty">
-              {content.subheadline}
-            </p>
-            <div className="mt-8 lg:mt-10">
-              <CTAButton variant="light" cal>
-                {content.ctaText}
-              </CTAButton>
-            </div>
-          </div>
+      <div
+        className={`max-w-[64rem] mx-auto px-6 flex flex-col items-center text-center pt-[7.5rem] pb-14 ${
+          large ? "lg:pt-[10rem] lg:pb-16" : "lg:pt-[11rem] lg:pb-16"
+        }`}
+      >
+        <h1
+          className={`font-black tracking-[-0.04em] leading-none ${
+            large ? "text-[11.5vw] lg:text-[clamp(5.5rem,7.8vw,7rem)]" : "text-[8.2vw] lg:text-[clamp(4rem,5.3vw,4.75rem)]"
+          }`}
+        >
+          <span className="block lg:whitespace-nowrap">
+            {line1}
+            {line2 && (
+              <>
+                <br className="lg:hidden" />
+                <span className="hidden lg:inline"> </span>
+                {line2}
+              </>
+            )}
+          </span>
+          <TiltedLabel className="bg-gray-50 text-bleu-nuit !px-3 py-1 lg:!px-5 lg:py-1.5" widthClassName="mx-auto w-fit mt-2 whitespace-nowrap">
+            {content.highlightedText}
+          </TiltedLabel>
+        </h1>
 
-          <figure className="max-w-[440px] w-full mx-auto lg:mx-0">
-            <figcaption className="mb-4 text-sm font-bold uppercase tracking-[-0.02em] text-white/70">
-              {content.proof.caption}
+        <div className={`${large ? "mt-7 lg:mt-10" : "mt-6 lg:mt-9"} max-w-[36rem] text-[17px] lg:text-[20px] text-pretty`}>
+          {content.lead && (
+            <p className="font-bold text-white leading-[25px] lg:leading-[30px]">{content.lead}</p>
+          )}
+          <p className={`${content.lead ? "mt-2 lg:mt-1.5 text-white/75" : "text-white/80"} leading-[26px] lg:leading-[31px]`}>
+            {content.subheadline}
+            {content.underlined && (
+              <>
+                {" "}
+                <HandUnderline className="text-white">
+                  <strong className="font-bold text-white">{content.underlined}</strong>
+                </HandUnderline>
+              </>
+            )}
+          </p>
+        </div>
+
+        <div className="mt-7 lg:mt-10 flex flex-col items-center">
+          <CTAButton variant="light" cal>
+            {content.ctaText}
+          </CTAButton>
+          <p className="mt-3 text-xs lg:text-[13px] font-bold uppercase tracking-[-0.02em] text-white/60">
+            {content.ctaNote}
+          </p>
+        </div>
+
+        {quote && (
+          <figure className="mt-9 lg:mt-10 flex flex-col items-center">
+            <span aria-hidden className="block w-10 h-px bg-white/25" />
+            <blockquote className="mt-7 lg:mt-8 max-w-[34rem] font-bold text-[19px] leading-[27px] lg:text-[22px] lg:leading-[31px] text-white text-balance">
+              &ldquo;{quote.text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-3 text-xs lg:text-[13px] font-bold uppercase tracking-[-0.02em] text-white/60">
+              {quote.caption}
             </figcaption>
-            <div className="border-2 border-white shadow-[3px_3px_0_0_var(--bleu-accent)]">
-              <Image
-                src={content.proof.image}
-                alt={content.proof.alt}
-                width={973}
-                height={658}
-                priority
-                sizes="(max-width: 1024px) 100vw, 440px"
-                className="block w-full h-auto"
-              />
-            </div>
-          </figure>
-        </div>
-
-        <div className="mt-14 lg:mt-20 pt-8 border-t border-white/10">
-          <p className="text-sm font-bold uppercase tracking-[-0.02em] text-white/60">{content.logosLabel}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-5 lg:gap-x-14 brightness-0 invert opacity-50">
-            {TRUST_LOGOS.map((logo) => (
-              <div key={logo.name} className="relative h-6 w-20 lg:h-8 lg:w-28">
-                <Image src={logo.src} alt={`${logo.name} logo`} fill className="object-contain object-left" sizes="112px" />
+            <details className="group mt-2 flex flex-col items-center">
+              <summary className="cursor-pointer list-none text-xs lg:text-[13px] font-bold uppercase tracking-[-0.02em] text-white/80 hover:text-white [&::-webkit-details-marker]:hidden">
+                <span className="underline underline-offset-4 decoration-white/40">Read his full message</span>{" "}
+                <span aria-hidden className="inline-block transition-transform group-open:rotate-90">→</span>
+              </summary>
+              <div className="mt-6 mx-auto max-w-[22rem] border-2 border-white">
+                <Image src={quote.image} alt={quote.alt} width={973} height={658} sizes="(max-width: 480px) 100vw, 440px" className="block w-full h-auto" />
               </div>
-            ))}
-          </div>
-        </div>
+            </details>
+          </figure>
+        )}
       </div>
     </section>
   );
+}
+
+/** "Get your athlete body back." → ["Get your athlete", "body back."] (forced break on phones). */
+function splitHeadline(text: string): [string, string] {
+  const i = text.lastIndexOf(" body ");
+  return i === -1 ? [text, ""] : [text.slice(0, i), text.slice(i + 1)];
 }
