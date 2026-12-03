@@ -241,3 +241,10 @@
   border: 2px solid var(--bleu-nuit);
   box-shadow: 3px 3px 0 0 var(--bleu-accent);
 }
+
+/* The proof wall has no row height, so a video card takes the slide's
+   portrait shape (284 x 449, as in the old row) instead of collapsing. */
+.wallSlot .videoCard {
+  height: auto;
+  aspect-ratio: 284 / 449;
+}
