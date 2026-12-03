@@ -103,7 +103,7 @@ export const HOMEPAGE_CONTENT = {
     title: "Six months, then you never start over again.",
     intro: "Founder Athlete OS runs in three phases. Each one gets you closer to a body you're proud of, and to keeping it without me.",
     phases: [
-      { number: "01", weeks: "Weeks 1–4", name: "The Reset", text: "We find what ended every attempt before and fix it at the source. You eat food you like, train two to four times a week, and the weight starts moving.", win: "Up to 10 lbs down, and your energy back." },
+      { number: "01", weeks: "Weeks 1–4", name: "The Reset", text: "We find what ended every attempt before and fix it at the source. You eat food you like, do two to four short workouts a week, and the weight starts moving.", win: "Up to 10 lbs down, and your energy back." },
       { number: "02", weeks: "Weeks 5–12", name: "The Build", text: "Your body starts looking athletic again. We test your blood and adjust your food and training to improve it. Restaurants and hotel gyms stop being a problem.", win: "Your clothes fit differently, and people notice." },
       { number: "03", weeks: "Weeks 13–24", name: "The Exit", text: "Vacations, pivots and sick kids still come, and you handle them on your own. Everything you need to keep it going, the training and the food, moves from my head to yours.", win: "You fire me. You own this." },
     ],
@@ -111,8 +111,8 @@ export const HOMEPAGE_CONTENT = {
       label: "What you get every week",
       items: [
         { title: "A call with me", text: "The program fixes your body. The calls get your head right." },
-        { title: "Between calls", text: "Struggling with anything? I'm one message away." },
-        { title: "Stack app", text: "It reads your food, training and sleep together, so you learn how your body works and never cut calories when the real problem is your sleep." },
+        { title: "Between calls", text: "A form check on a lift, or a week that blows up the plan? I'm one message away." },
+        { title: "Stack app", text: "Snap a menu and it tells you what to order. Snap a hotel gym and your AI builds the workout, every exercise with a video. It reads your food, training and sleep together, so you never cut calories when the real problem is your sleep." },
       ],
     },
     message: {
