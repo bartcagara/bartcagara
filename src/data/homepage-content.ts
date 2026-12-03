@@ -21,7 +21,7 @@ const HERO = {
   subheadline: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off.",
   underlined: "",
   ctaText: BOOK_BUTTON,
-  ctaNote: "30-minute video call",
+  ctaNote: "30 minutes. Your last restart starts here.",
 };
 
 
