@@ -186,7 +186,7 @@ export function ProofSection({ content }: ProofSectionProps) {
         <div className="mt-12 lg:mt-16">
           <Group id="proof-videos" caption={c.videos} items={videos} closed={(i) => (i < 4 ? "" : "hidden")} layout="grid4" captions={c} />
           <Group id="proof-photos" caption={c.photos} items={photos} closed={(i) => (i < 3 ? "" : i === 3 ? "lg:hidden" : "hidden")} layout="grid" captions={c} />
-          <Group id="proof-linkedin" caption={c.linkedin} items={recommendations} closed={(i) => (i < 3 ? "" : i === 3 ? "hidden sm:block lg:hidden" : "hidden")} layout="columns" captions={c} heights={recommendationHeights} keepOrder />
+          <Group id="proof-linkedin" caption={c.linkedin} items={recommendations} closed={(i) => (i < 3 ? "" : i === 3 ? "hidden sm:block lg:hidden" : "hidden")} layout="columns" captions={c} heights={recommendationHeights} />
           <Group id="proof-messages" caption={c.messages} items={messages} closed={(i) => (i < 2 || i === 3 ? "" : i === 2 ? "lg:hidden" : "hidden")} layout="columns" captions={c} heights={content.messages.map((m) => m.height / m.width)} />
         </div>
 
