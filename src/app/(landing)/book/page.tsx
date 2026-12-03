@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const TITLE = "Book your Restart Audit | Bart Cagara";
 const DESCRIPTION =
-    "45 minutes with me. Tell me the whole story, and I'll give you my honest read on what it takes to make this your last restart.";
+    "30 minutes with me. Tell me the whole story, and I'll give you my honest read on what it takes to make this your last restart.";
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -25,10 +25,10 @@ export const metadata: Metadata = {
         description: DESCRIPTION,
         images: [
             {
-                url: "/images/og-book.jpg",
+                url: "/images/og-book-2.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Restart Audit: 45 minutes, you and me. Tell me the whole story, and I'll give you my honest read on what it takes to make this your last restart."
+                alt: "Restart Audit: 30 minutes, you and me. Tell me the whole story, and I'll give you my honest read on what it takes to make this your last restart."
             }
         ]
     },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: TITLE,
         description: DESCRIPTION,
-        images: ["/images/og-book.jpg"],
+        images: ["/images/og-book-2.jpg"],
         creator: "@bartcagara",
         site: "@bartcagara"
     },

@@ -21,7 +21,7 @@ const HERO = {
   subheadline: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off.",
   underlined: "",
   ctaText: BOOK_BUTTON,
-  ctaNote: "45-minute video call",
+  ctaNote: "30-minute video call",
 };
 
 
@@ -171,7 +171,7 @@ export const HOMEPAGE_CONTENT = {
       { question: "I travel constantly. How does this work on the road?", answer: "Travel is where most plans fall apart, so it's built in from day one. Every workout has a hotel version, and you snap a photo of any menu in the Stack app to know what to order. We plan each trip on our call before you leave, so you come home on track, not starting over." },
       { question: "Am I too old for this?", answer: "No. Most of the men I coach are 35 to 55. If you played sports, your body remembers, and it comes back faster than you think. Bad back or knee? I build the training around it. And halfway through we test your blood work and adjust to what it shows." },
       { question: "What does it cost?", answer: "It starts at $290 a week. It's a serious investment, and it should be: it's the last one you'll make on this. You'll get your exact number on the call." },
-      { question: "What happens on the Restart Audit?", answer: "45 minutes on a video call, just you and me. You tell me the whole story, and I'll show you what keeps ending your restarts and how to make this one your last. If I'm not the right coach for you, I'll tell you." },
+      { question: "What happens on the Restart Audit?", answer: "30 minutes on a video call, just you and me. You tell me the whole story, and I'll show you what keeps ending your restarts and how to make this one your last. If I'm not the right coach for you, I'll tell you." },
     ],
   },
 
