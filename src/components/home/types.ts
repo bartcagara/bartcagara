@@ -60,6 +60,8 @@ export interface HeroSectionProps {
     ctaNote: string;
   };
   /** The client line that proves it held, under the button (optional). */
+  /** Martin's hero hides the quote on phones unless this is set (4 Dec preview). */
+  quoteOnPhone?: boolean;
   quote?: { text: string; caption: string; image: string; alt: string };
 }
 
