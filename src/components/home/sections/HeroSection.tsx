@@ -13,7 +13,7 @@ import type { HeroSectionProps } from "@/components/home/types";
  * `size` "large" is for a short headline that can be set huge; "medium" for
  * a longer one that must fit a phone.
  */
-export function HeroSection({ content, quote, quoteOnPhone = false }: HeroSectionProps) {
+export function HeroSection({ content, quote }: HeroSectionProps) {
   const large = content.size === "large";
   const [line1, line2] = large ? [content.headline, ""] : splitHeadline(content.headline);
   return (
@@ -102,7 +102,7 @@ export function HeroSection({ content, quote, quoteOnPhone = false }: HeroSectio
         </div>
 
         {quote && (
-          <figure className={`${large || quoteOnPhone ? "flex" : "hidden lg:flex"} mt-9 lg:mt-10 flex-col items-center`}>
+          <figure className="mt-9 lg:mt-10 flex flex-col items-center">
             <span aria-hidden className="block w-10 h-px bg-white/25" />
             <blockquote className="mt-7 lg:mt-8 max-w-[34rem] font-bold text-[19px] leading-[27px] lg:text-[22px] lg:leading-[31px] text-white text-balance">
               &ldquo;{quote.text}&rdquo;
