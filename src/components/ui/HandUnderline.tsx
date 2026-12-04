@@ -16,13 +16,11 @@ export function HandUnderline({ children, className = "text-white" }: { children
         preserveAspectRatio="none"
         className={`absolute left-[-3%] -bottom-[0.42em] h-[0.6em] w-[106%] overflow-visible ${className}`}
       >
+        {/* One fast marker stroke: heavy where the pen lands, thinning as it
+            flicks off, drifting slightly up to the right. No wave. */}
         <path
-          d="M4 13.5 C 48 7.5, 96 6, 150 8.2 S 252 12.4, 296 6.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
+          d="M3 10.5 Q 150 8.6 297 5.2 Q 298.5 5.8 297 6.4 Q 150 12.6 4 15.2 Q 0.5 12.8 3 10.5 Z"
+          fill="currentColor"
         />
 
       </svg>

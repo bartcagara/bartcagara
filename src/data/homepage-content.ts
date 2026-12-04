@@ -31,12 +31,11 @@ const HERO = {
  */
 export const HERO_MARTIN = {
   size: "medium" as const,
-  eyebrow: "For founders who played sports and can lose the weight, but can't keep it off",
   headline: "Get your athlete body back.",
   highlightedText: "And keep it this time.",
   lead: "",
-  subheadline: "Six months of one-to-one coaching built around client dinners, hotel gyms and crazy weeks. By month six you run it on your own, so this is your last restart.",
-  underlined: "",
+  subheadline: "Six months of one-to-one coaching built around client dinners, hotel gyms and crazy weeks. By month six you run it on your own, so this is",
+  underlined: "your last restart.",
   ctaText: BOOK_BUTTON,
   ctaNote: "30-minute video call",
 };

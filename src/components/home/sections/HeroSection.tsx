@@ -58,7 +58,7 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
               <>
                 {" "}
                 <HandUnderline className="text-white">
-                  <strong className="font-bold text-white">{content.underlined}</strong>
+                  <span className="text-white">{content.underlined}</span>
                 </HandUnderline>
               </>
             )}
