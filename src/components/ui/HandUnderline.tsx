@@ -16,10 +16,11 @@ export function HandUnderline({ children, className = "text-white" }: { children
         preserveAspectRatio="none"
         className={`absolute left-[-4%] -bottom-[0.55em] h-[0.8em] w-[108%] -rotate-[0.6deg] overflow-visible ${className}`}
       >
-        {/* A thick pen, drawn fast: it lands with a small hook, runs a little
-            uneven and bowed, thins as it goes and flicks up off the end. */}
+        {/* One stroke in a split second with a thick pen: heavy where it lands,
+            near straight, angled slightly up, thinning to nothing as the pen
+            lifts. No bow, no hook, no flick (Bart, 4 Dec: fast, not a wave). */}
         <path
-          d="M5 12.5 C 40 10.2, 92 12.6, 150 13.4 C 208 14, 254 11.6, 288 6.4 Q 294 2.6 297.5 4.2 Q 298.5 7 293.5 10.6 C 258 16.6, 210 18.8, 150 19.2 C 92 19.6, 42 17.4, 9.5 19.6 Q 1 19 5 12.5 Z"
+          d="M3 12.4 Q 150 11.4 298.5 5.6 L 299 6.3 Q 150 16.4 4.5 17.8 Q 0.8 15.4 3 12.4 Z"
           fill="currentColor"
         />
 
