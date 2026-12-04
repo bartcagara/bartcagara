@@ -12,14 +12,14 @@ export function HandUnderline({ children, className = "text-white" }: { children
       <span className="relative z-10">{children}</span>
       <svg
         aria-hidden
-        viewBox="0 0 300 20"
+        viewBox="0 0 300 24"
         preserveAspectRatio="none"
-        className={`absolute left-[-3%] -bottom-[0.42em] h-[0.6em] w-[106%] overflow-visible ${className}`}
+        className={`absolute left-[-4%] -bottom-[0.55em] h-[0.8em] w-[108%] -rotate-[0.6deg] overflow-visible ${className}`}
       >
-        {/* One fast marker stroke: heavy where the pen lands, thinning as it
-            flicks off, drifting slightly up to the right. No wave. */}
+        {/* A thick pen, drawn fast: it lands with a small hook, runs a little
+            uneven and bowed, thins as it goes and flicks up off the end. */}
         <path
-          d="M3 10.5 Q 150 8.6 297 5.2 Q 298.5 5.8 297 6.4 Q 150 12.6 4 15.2 Q 0.5 12.8 3 10.5 Z"
+          d="M5 12.5 C 40 10.2, 92 12.6, 150 13.4 C 208 14, 254 11.6, 288 6.4 Q 294 2.6 297.5 4.2 Q 298.5 7 293.5 10.6 C 258 16.6, 210 18.8, 150 19.2 C 92 19.6, 42 17.4, 9.5 19.6 Q 1 19 5 12.5 Z"
           fill="currentColor"
         />
 
