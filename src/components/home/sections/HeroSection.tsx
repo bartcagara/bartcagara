@@ -53,14 +53,20 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
             <p className="font-bold text-white leading-[25px] lg:leading-[30px]">{content.lead}</p>
           )}
           <p className={`${content.lead ? "mt-2 lg:mt-1.5 text-white/75" : "text-white/80"} leading-[26px] lg:leading-[31px]`}>
-            {content.subheadline}
-            {content.underlined && (
+            {content.underlined ? (
               <>
-                {" "}
-                <HandUnderline className="text-white">
-                  <span className="text-white">{content.underlined}</span>
-                </HandUnderline>
+                {/* The last two words travel with the underlined phrase, so it
+                    never sits alone on the last line of a phone. */}
+                {head(content.subheadline)}{" "}
+                <span className="whitespace-nowrap">
+                  {tail(content.subheadline)}{" "}
+                  <HandUnderline className="text-white">
+                    <span className="text-white">{content.underlined}</span>
+                  </HandUnderline>
+                </span>
               </>
+            ) : (
+              content.subheadline
             )}
           </p>
         </div>
@@ -103,4 +109,12 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
 function splitHeadline(text: string): [string, string] {
   const i = text.lastIndexOf(" body ");
   return i === -1 ? [text, ""] : [text.slice(0, i), text.slice(i + 1)];
+}
+
+/** All but the last two words, and the last two words, of a sentence. */
+function head(text: string) {
+  return text.split(" ").slice(0, -2).join(" ");
+}
+function tail(text: string) {
+  return text.split(" ").slice(-2).join(" ");
 }

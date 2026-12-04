@@ -34,7 +34,7 @@ export const HERO_MARTIN = {
   headline: "Get your athlete body back.",
   highlightedText: "And keep it this time.",
   lead: "",
-  subheadline: "Six months of one-to-one coaching built around client dinners, hotel gyms and crazy weeks. By month six you run it on your own, so this is",
+  subheadline: "Six months of one-to-one coaching for founders, built around client dinners, hotel gyms and crazy weeks. By month six you run it on your own, so this is",
   underlined: "your last restart.",
   ctaText: BOOK_BUTTON,
   ctaNote: "30-minute video call",
