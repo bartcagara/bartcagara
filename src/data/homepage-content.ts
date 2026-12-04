@@ -18,10 +18,10 @@ const HERO = {
   headline: "Get in shape",
   highlightedText: "one last time.",
   lead: "",
-  // Subhead from Martin's hero, after Ryan C. picked it (Bart, 4 Dec: "keep the
-  // heading that we currently have and change the subhead").
-  subheadline: "Six months of one-to-one coaching for founders, built around client dinners, hotel gyms and crazy weeks. By month six you run it on your own, so this is",
-  underlined: "your last restart.",
+  // Back to the short subhead (Bart, 4 Dec, after Ben F. and Adrian K. picked it:
+  // "the short-term one is better ... play sports in there is also pretty important").
+  subheadline: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off.",
+  underlined: "",
   ctaText: BOOK_BUTTON,
   ctaNote: "30-minute video call",
 };
