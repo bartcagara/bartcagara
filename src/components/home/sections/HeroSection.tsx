@@ -30,7 +30,7 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
         )}
         <h1
           className={`font-black tracking-[-0.04em] leading-none ${
-            large ? "text-[11.5vw] lg:text-[clamp(5.5rem,7.8vw,7rem)]" : "text-[8.2vw] lg:text-[clamp(4rem,5.3vw,4.75rem)]"
+            large ? "text-[11.5vw] lg:text-[clamp(5.5rem,7.8vw,7rem)]" : "text-[11vw] lg:text-[clamp(4rem,5.3vw,4.75rem)]"
           }`}
         >
           <span className="block lg:whitespace-nowrap">
@@ -43,9 +43,30 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
               </>
             )}
           </span>
-          <TiltedLabel className="bg-gray-50 text-bleu-nuit !px-[0.22em] pt-[0.05em] pb-[0.02em] leading-[0.95]" widthClassName="mx-auto w-fit mt-[0.2em] whitespace-nowrap">
-            {content.highlightedText}
-          </TiltedLabel>
+          {large ? (
+            <TiltedLabel className={BAND} widthClassName="mx-auto w-fit mt-[0.2em] whitespace-nowrap">
+              {content.highlightedText}
+            </TiltedLabel>
+          ) : (
+            <>
+              {/* Phone: the band breaks into two stacked bands, so the
+                  headline can be set bigger than the section titles below. */}
+              <span className="block lg:hidden">
+                {halves(content.highlightedText).map((part) => (
+                  <span key={part} className="block mt-[0.12em]">
+                    <TiltedLabel className={BAND} widthClassName="w-fit whitespace-nowrap">
+                      {part}
+                    </TiltedLabel>
+                  </span>
+                ))}
+              </span>
+              <span className="hidden lg:block mt-[0.2em]">
+                <TiltedLabel className={BAND} widthClassName="w-fit whitespace-nowrap">
+                  {content.highlightedText}
+                </TiltedLabel>
+              </span>
+            </>
+          )}
         </h1>
 
         <div className={`${large ? "mt-7 lg:mt-10" : "mt-6 lg:mt-9"} max-w-[36rem] text-[17px] lg:text-[20px] text-pretty`}>
@@ -81,7 +102,7 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
         </div>
 
         {quote && (
-          <figure className="mt-9 lg:mt-10 flex flex-col items-center">
+          <figure className={`${large ? "flex" : "hidden lg:flex"} mt-9 lg:mt-10 flex-col items-center`}>
             <span aria-hidden className="block w-10 h-px bg-white/25" />
             <blockquote className="mt-7 lg:mt-8 max-w-[34rem] font-bold text-[19px] leading-[27px] lg:text-[22px] lg:leading-[31px] text-white text-balance">
               &ldquo;{quote.text}&rdquo;
@@ -103,6 +124,19 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
       </div>
     </section>
   );
+}
+
+const BAND = "bg-gray-50 text-bleu-nuit !px-[0.22em] pt-[0.05em] pb-[0.02em] leading-[0.95]";
+
+/** "And keep it this time." → ["And keep it", "this time."]: the split with the most even halves. */
+function halves(text: string): string[] {
+  const w = text.split(" ");
+  let best = 1;
+  for (let i = 1; i < w.length; i++) {
+    const d = (a: number) => Math.abs(w.slice(0, a).join(" ").length - w.slice(a).join(" ").length);
+    if (d(i) < d(best)) best = i;
+  }
+  return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
 }
 
 /** "Get your athlete body back." → ["Get your athlete", "body back."] (forced break on phones). */
