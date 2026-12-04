@@ -24,6 +24,23 @@ const HERO = {
   ctaNote: "30 minutes. Your last restart starts here.",
 };
 
+/**
+ * Martin's hero, word for word (his workshop, 2 Dec), with the site's font, button
+ * name and the 30-minute line. Built 4 Dec; goes live if Ryan C. and Ben F. pick it
+ * (Bart, 4 Dec: "Wait for them"). To swap: hero: HERO_MARTIN below.
+ */
+export const HERO_MARTIN = {
+  size: "medium" as const,
+  eyebrow: "For founders who played sports and can lose the weight, but can't keep it off",
+  headline: "Get your athlete body back.",
+  highlightedText: "And keep it this time.",
+  lead: "",
+  subheadline: "Six months of one-to-one coaching built around client dinners, hotel gyms and crazy weeks. By month six you run it on your own, so this is your last restart.",
+  underlined: "",
+  ctaText: BOOK_BUTTON,
+  ctaNote: "30-minute video call",
+};
+
 
 export const HOMEPAGE_CONTENT = {
   hero: HERO,

@@ -49,6 +49,8 @@ export interface CTAButtonProps {
 export interface HeroSectionProps {
   content: {
     size: "large" | "medium";
+    /** Who it's for, in small capitals above the headline (optional). */
+    eyebrow?: string;
     headline: string;
     highlightedText: string;
     lead: string;

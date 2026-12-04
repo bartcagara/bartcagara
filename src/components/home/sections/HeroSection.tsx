@@ -23,6 +23,11 @@ export function HeroSection({ content, quote }: HeroSectionProps) {
           large ? "lg:pt-[10rem] lg:pb-16" : "lg:pt-[11rem] lg:pb-16"
         }`}
       >
+        {content.eyebrow && (
+          <p className="mb-6 lg:mb-8 max-w-[22rem] lg:max-w-none text-xs lg:text-[13px] font-bold uppercase tracking-[-0.02em] text-white/60 text-balance">
+            {content.eyebrow}
+          </p>
+        )}
         <h1
           className={`font-black tracking-[-0.04em] leading-none ${
             large ? "text-[11.5vw] lg:text-[clamp(5.5rem,7.8vw,7rem)]" : "text-[8.2vw] lg:text-[clamp(4rem,5.3vw,4.75rem)]"
