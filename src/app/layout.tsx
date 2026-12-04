@@ -16,8 +16,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Founder Athlete OS | 1:1 Health Coaching for Founders",
-  description: "The founder's last restart. 6 months to get you lean, athletic and off the restart cycle. For good. 1:1 coaching for former-athlete founders.",
+  title: "Get in shape one last time. | Bart Cagara",
+  description: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off. Make this your last restart.",
   authors: [{ name: "Bart Cagara", url: "https://bartcagara.com" }],
   creator: "Bart Cagara",
   publisher: "Bart Cagara",
@@ -31,22 +31,22 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://bartcagara.com",
     siteName: "Founder Athlete OS",
-    title: "The Founder's Last Restart | Founder Athlete OS",
-    description: "The founder's last restart. 6 months to get you lean, athletic and off the restart cycle. For good. 1:1 coaching for former-athlete founders.",
+    title: "Get in shape one last time. | Bart Cagara",
+    description: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off. Make this your last restart.",
     images: [
       {
-        url: "/images/og-home.jpg",
+        url: "/images/og-home-2.jpg",
         width: 1200,
         height: 630,
-        alt: "Founder Athlete OS - The founder's last restart"
+        alt: "Get in shape one last time. Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off."
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Founder's Last Restart | Founder Athlete OS",
-    description: "The founder's last restart. 6 months to get you lean, athletic and off the restart cycle. For good. 1:1 coaching for former-athlete founders.",
-    images: ["/images/og-home.jpg"],
+    title: "Get in shape one last time. | Bart Cagara",
+    description: "Six months, one-to-one, for founders who played sports and can lose the weight, but can't keep it off. Make this your last restart.",
+    images: ["/images/og-home-2.jpg"],
     creator: "@bartcagara",
     site: "@bartcagara"
   },

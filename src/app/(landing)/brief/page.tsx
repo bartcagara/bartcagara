@@ -26,10 +26,10 @@ export const metadata: Metadata = {
         description: DESCRIPTION,
         images: [
             {
-                url: "/images/og-brief-3.jpg",
+                url: "/images/og-brief-4.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Founder's Fitness Brief: Get in shape one last time. For the founder who blames himself for every failed fitness plan."
+                alt: "Founder's Fitness Brief: Get in shape one last time. For the founder who is 4 weeks into eating clean and already waiting to fail."
             }
         ]
     },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: TITLE,
         description: DESCRIPTION,
-        images: ["/images/og-brief-3.jpg"],
+        images: ["/images/og-brief-4.jpg"],
         creator: "@bartcagara",
         site: "@bartcagara"
     },

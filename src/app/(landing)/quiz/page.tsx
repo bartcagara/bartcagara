@@ -6,6 +6,10 @@ import { RestartQuiz } from "@/components/quiz/RestartQuiz";
 
 const TITLE = "The Restart Quiz | Bart Cagara";
 const DESCRIPTION = plainText(COPY.startLine);
+/** Link cards: shorter, so LinkedIn doesn't cut it mid-list (Bart, 4 Dec). */
+const SHARE_TITLE = "Which one are you? | The Restart Quiz";
+const SHARE_DESCRIPTION =
+    "I've coached 50+ founders who kept starting over. They all fit one of 4 types. Answer 8 quick questions, and in two minutes you'll know which one you are.";
 
 /**
  * The restart quiz (design: HQ 03_content/ideas/2026-11-20_design_restart-quiz.md).
@@ -23,22 +27,22 @@ export const metadata: Metadata = {
         locale: "en_US",
         url: "https://bartcagara.com/quiz",
         siteName: "Bart Cagara",
-        title: TITLE,
-        description: DESCRIPTION,
+        title: SHARE_TITLE,
+        description: SHARE_DESCRIPTION,
         images: [
             {
-                url: "/images/og-quiz.jpg",
+                url: "/images/og-quiz-2.jpg",
                 width: 1200,
                 height: 630,
-                alt: "The Restart Quiz: You can lose the weight. You can't keep it off. I've coached 50+ founders who kept starting over, and they all fit one of 4 types. Answer 8 quick questions. In two minutes you'll know which one you are."
+                alt: "The Restart Quiz: You can lose the weight. You can't keep it off. I've coached 50+ founders who kept starting over, and they all fit one of 4 types. Which one are you?"
             }
         ]
     },
     twitter: {
         card: "summary_large_image",
-        title: TITLE,
-        description: DESCRIPTION,
-        images: ["/images/og-quiz.jpg"],
+        title: SHARE_TITLE,
+        description: SHARE_DESCRIPTION,
+        images: ["/images/og-quiz-2.jpg"],
         creator: "@bartcagara",
         site: "@bartcagara"
     },

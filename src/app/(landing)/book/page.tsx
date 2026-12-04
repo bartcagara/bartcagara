@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const TITLE = "Book your Restart Audit | Bart Cagara";
+const SHARE_TITLE = "30 minutes, you and me. | Bart Cagara";
 const DESCRIPTION =
     "30 minutes with me. Tell me the whole story, and I'll give you my honest read on what it takes to make this your last restart.";
 
@@ -21,11 +22,11 @@ export const metadata: Metadata = {
         locale: "en_US",
         url: "https://bartcagara.com/book",
         siteName: "Bart Cagara",
-        title: TITLE,
+        title: SHARE_TITLE,
         description: DESCRIPTION,
         images: [
             {
-                url: "/images/og-book-2.jpg",
+                url: "/images/og-book-3.jpg",
                 width: 1200,
                 height: 630,
                 alt: "Restart Audit: 30 minutes, you and me. Tell me the whole story, and I'll give you my honest read on what it takes to make this your last restart."
@@ -34,9 +35,9 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: TITLE,
+        title: SHARE_TITLE,
         description: DESCRIPTION,
-        images: ["/images/og-book-2.jpg"],
+        images: ["/images/og-book-3.jpg"],
         creator: "@bartcagara",
         site: "@bartcagara"
     },

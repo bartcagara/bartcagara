@@ -16,7 +16,7 @@ export const metadata: Metadata = {
         description: "Have a question about Founder Athlete OS or 1:1 coaching? Send Bart a message.",
         images: [
             {
-                url: "/images/og-home.jpg",
+                url: "/images/og-home-2.jpg",
                 width: 1200,
                 height: 630,
                 alt: "Founder Athlete OS - The founder's last restart"
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Contact | Bart Cagara",
         description: "Have a question about Founder Athlete OS or 1:1 coaching? Send Bart a message.",
-        images: ["/images/og-home.jpg"],
+        images: ["/images/og-home-2.jpg"],
         creator: "@bartcagara",
         site: "@bartcagara"
     }

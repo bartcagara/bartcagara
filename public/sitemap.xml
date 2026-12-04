@@ -9,7 +9,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://bartcagara.com/images/og-home.jpg</image:loc>
+      <image:loc>https://bartcagara.com/images/og-home-2.jpg</image:loc>
       <image:title>Founder Athlete OS - The founder's last restart</image:title>
     </image:image>
   </url>
@@ -33,7 +33,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://bartcagara.com/images/og-quiz.jpg</image:loc>
+      <image:loc>https://bartcagara.com/images/og-quiz-2.jpg</image:loc>
       <image:title>The Restart Quiz - Find out why you keep starting over</image:title>
     </image:image>
   </url>
