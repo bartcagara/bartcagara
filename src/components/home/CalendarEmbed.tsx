@@ -17,11 +17,14 @@ const NEAR_MARGIN = '800px 0px'
  *
  * `forwardUtm` hands the page's utm_* parameters to the booker, so Cal.com
  * keeps them on the booking (/book uses it).
+ *
+ * `hideDetails` drops Cal.com's own event panel: /book says it all itself.
  */
 export function CalendarEmbed({
   forwardUtm = false,
   loadWhenNear = false,
-}: { forwardUtm?: boolean; loadWhenNear?: boolean } = {}) {
+  hideDetails = false,
+}: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean } = {}) {
   const initialized = useRef(false)
 
   useEffect(() => {
@@ -34,6 +37,7 @@ export function CalendarEmbed({
             [...new URLSearchParams(window.location.search)].filter(([key]) => key.startsWith('utm_'))
           )
         : {}
+      if (hideDetails) getCalNamespace()?.('ui', { hideEventTypeDetails: true, layout: 'month_view' })
       getCalNamespace()?.('inline', {
         elementOrSelector: `#${EMBED_ELEMENT_ID}`,
         config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', ...utm },
@@ -57,12 +61,12 @@ export function CalendarEmbed({
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [forwardUtm, loadWhenNear])
+  }, [forwardUtm, loadWhenNear, hideDetails])
 
   return (
     <div
       id={EMBED_ELEMENT_ID}
-      className="w-full min-h-[700px]"
+      className={hideDetails ? 'w-full min-h-[368px]' : 'w-full min-h-[700px]'}
     />
   )
 }
