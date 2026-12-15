@@ -40,6 +40,9 @@ interface OptinFormProps {
 /** The one signup event, on every page. The page is in `landing_page`. */
 export const SIGNUP_EVENT = "newsletter_signup_completed";
 
+/** A signup Kit refused or that never reached Kit (http_status 0 = network). */
+export const SIGNUP_FAILED_EVENT = "newsletter_signup_failed";
+
 export function OptinForm({
   submitLabel = "Get My Briefing",
   showFootnote = true,
@@ -78,6 +81,11 @@ export function OptinForm({
         headers: { Accept: "application/json" },
       });
       if (!res.ok) {
+        posthog?.capture(SIGNUP_FAILED_EVENT, {
+          form_uid: KIT_FORM_UID,
+          landing_page: window.location.pathname,
+          http_status: res.status,
+        });
         setStatus("error");
         setErrorMessage("Something went wrong. Please try again.");
         return;
@@ -89,6 +97,11 @@ export function OptinForm({
       });
       onSuccess?.();
     } catch {
+      posthog?.capture(SIGNUP_FAILED_EVENT, {
+        form_uid: KIT_FORM_UID,
+        landing_page: window.location.pathname,
+        http_status: 0,
+      });
       setStatus("error");
       setErrorMessage("Network error. Please check your connection.");
     }
