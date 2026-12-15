@@ -141,9 +141,18 @@ export default function BriefPage() {
                                 From recent issues
                             </h2>
                             <div className="divide-y divide-bleu-nuit/15">
-                                <blockquote className="pb-6 text-lg leading-[1.45] text-pretty italic text-bleu-nuit">&ldquo;Saving calories for the weekend is some of the worst dieting advice you can follow. Eating more during the week can help you sleep better, train better and make better decisions when the weekend comes.&rdquo;</blockquote>
-                                <blockquote className="py-6 text-lg leading-[1.45] text-pretty italic text-bleu-nuit">&ldquo;One of the first things I&apos;d ask you about your training program is what you&apos;re planning to stop doing once you&apos;re happy with how you look. I&apos;d be curious how much of it we could get rid of today.&rdquo;</blockquote>
-                                <blockquote className="pt-6 text-lg leading-[1.45] text-pretty italic text-bleu-nuit">&ldquo;Give yourself twice as long to get in shape and you can eat out more, enjoy your training and learn how to keep the result. Rush it, and all you learn is how to lose weight in a way you cannot maintain.&rdquo;</blockquote>
+                                <figure className="pb-6">
+                                    <span aria-hidden="true" className="block h-6 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
+                                    <blockquote className="mt-1 text-lg md:text-[18px] leading-[1.5] text-pretty italic font-medium text-bleu-nuit">Saving calories for the weekend is some of the worst dieting advice you can follow. Eating more during the week can help you sleep better, train better and make better decisions when the weekend comes.</blockquote>
+                                </figure>
+                                <figure className="py-6">
+                                    <span aria-hidden="true" className="block h-6 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
+                                    <blockquote className="mt-1 text-lg md:text-[18px] leading-[1.5] text-pretty italic font-medium text-bleu-nuit">One of the first things I&apos;d ask you about your training program is what you&apos;re planning to stop doing once you&apos;re happy with how you look. I&apos;d be curious how much of it we could get rid of today.</blockquote>
+                                </figure>
+                                <figure className="pt-6">
+                                    <span aria-hidden="true" className="block h-6 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
+                                    <blockquote className="mt-1 text-lg md:text-[18px] leading-[1.5] text-pretty italic font-medium text-bleu-nuit">Give yourself twice as long to get in shape and you can eat out more, enjoy your training and learn how to keep the result. Rush it, and all you learn is how to lose weight in a way you cannot maintain.</blockquote>
+                                </figure>
                             </div>
                         </section>
                     </div>
