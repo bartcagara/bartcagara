@@ -13,12 +13,12 @@ describe('OptinForm', () => {
     expect(screen.queryByRole('link', { name: /privacy/i })).toBeNull();
   });
 
-  it("posts straight to Kit's form endpoint and shows the confirm-your-email message", async () => {
+  it("posts straight to Kit's form endpoint and shows the welcome-email message", async () => {
     render(<OptinForm />);
     fireEvent.change(screen.getByLabelText('Email Address'), { target: { value: 'a@example.com' } });
     fireEvent.click(screen.getByRole('button'));
 
-    await waitFor(() => expect(screen.getByText('Check your email to confirm your subscription.')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("If you're new here, look for my welcome email. See you on Thursday.")).toBeInTheDocument());
 
     const [url, init] = (global.fetch as jest.Mock).mock.calls[0];
     expect(url).toBe('https://app.kit.com/forms/10022301/subscriptions');

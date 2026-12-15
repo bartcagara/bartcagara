@@ -5,7 +5,7 @@ import Image from "next/image";
 const LINKEDIN_URL = "https://www.linkedin.com/in/bartcagara/";
 
 export const metadata: Metadata = {
-    title: "Confirmed | Founder's Fitness Brief",
+    title: "Got it, thanks | Founder's Fitness Brief",
     robots: {
         index: false,
         follow: false
@@ -44,7 +44,7 @@ export default function BriefConfirmedPage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="max-w-[600px] mx-auto">
                         <h1 className="text-[clamp(2.25rem,11vw,3rem)] md:text-[4rem] font-black tracking-[-0.04em] leading-[0.98]">
-                            Confirmed.
+                            Got it, thanks.
                         </h1>
 
                         <section className="mt-10 md:mt-12" aria-labelledby="whats-next">

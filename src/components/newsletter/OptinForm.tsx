@@ -245,7 +245,7 @@ function SuccessState({ isDark }: { isDark: boolean }) {
         You&apos;re in.
       </p>
       <p className={`mt-2 text-base font-bold ${isDark ? "text-white/70" : "text-bleu-nuit/70"}`}>
-        Check your email to confirm your subscription.
+        If you&apos;re new here, look for my welcome email. See you on Thursday.
       </p>
       <div className={`mt-8 pt-8 border-t-2 w-full ${isDark ? "border-white/10" : "border-bleu-nuit/10"}`}>
         <p className={`text-sm font-bold uppercase tracking-tighter mb-4 ${isDark ? "text-white/70" : "text-bleu-nuit/70"}`}>

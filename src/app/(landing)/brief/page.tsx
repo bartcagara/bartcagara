@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const TITLE = "Get in shape one last time | Founder's Fitness Brief";
 const DESCRIPTION =
-    "For the founder who is 4 weeks into eating clean and already waiting to fail. Every Thursday, I break down how you become the guy who stays in shape, even when work blows up.";
+    "For the founder who is 4 weeks into eating clean and already waiting to fail. Every Thursday, I show you what I'd look at if we were working together, so you can make better decisions about your own training and nutrition.";
 
 
 export const metadata: Metadata = {
@@ -74,13 +74,11 @@ const jsonLd = {
     }
 };
 
-const READER_DM_ALT =
-    "A LinkedIn message from a reader: \"I know I'm not a client. But your shit really speaks to me. Not sure you wanna hear that but it's true!! And one of my fav things is being a shredded dad on my summer hols.\" Below it, his mirror selfie.";
 
 /**
  * The newsletter signup page (/briefing-optin redirects here). It picks up
  * where the LinkedIn post that sent the reader here left off: same promise,
- * same warning, same reader DM. The copy is Bart's.
+ * same warning. Three lines from Bart's issues sit where the reader DM was (Bart, 15 Dec). The copy is Bart's.
  */
 export default function BriefPage() {
     return (
@@ -121,7 +119,7 @@ export default function BriefPage() {
 
                             <p className="mt-4 md:mt-6 text-lg md:text-2xl [@media(max-height:500px)]:mt-3 [@media(max-height:500px)]:text-lg leading-[1.45] text-pretty font-medium text-bleu-nuit/75 max-w-[30em]">
                                 <strong className="block mb-1 font-bold text-bleu-nuit">For the founder who is 4 weeks into eating clean and already waiting to fail.</strong>
-                                Every Thursday, I break down how you become the guy who stays in shape, even when work blows up.
+                                Every Thursday, I show you what I&apos;d look at if we were working together, so you can make better decisions about your own training and nutrition.
                             </p>
 
                             <div className="mt-10 md:mt-12 [@media(max-height:500px)]:mt-6">
@@ -138,18 +136,16 @@ export default function BriefPage() {
                             </div>
                         </div>
 
-                        <figure className="w-full max-w-[400px]">
-                            <figcaption className="mb-3 text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">
-                                DM from one of my readers
-                            </figcaption>
-                            <Image
-                                src="/images/testimonials/reader-dm.webp"
-                                alt={READER_DM_ALT}
-                                width={900}
-                                height={1038}
-                                className="block w-full h-auto border-2 border-bleu-nuit shadow-brutal-md"
-                            />
-                        </figure>
+                        <section aria-labelledby="recent-issues" className="w-full max-w-[400px]">
+                            <h2 id="recent-issues" className="mb-6 text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">
+                                From recent issues
+                            </h2>
+                            <div className="divide-y divide-bleu-nuit/15">
+                                <blockquote className="pb-6 text-lg leading-[1.45] text-pretty italic text-bleu-nuit">&ldquo;Saving calories for the weekend is some of the worst dieting advice you can follow. Eating more during the week can help you sleep better, train better and make better decisions when the weekend comes.&rdquo;</blockquote>
+                                <blockquote className="py-6 text-lg leading-[1.45] text-pretty italic text-bleu-nuit">&ldquo;One of the first things I&apos;d ask you about your training program is what you&apos;re planning to stop doing once you&apos;re happy with how you look. I&apos;d be curious how much of it we could get rid of today.&rdquo;</blockquote>
+                                <blockquote className="pt-6 text-lg leading-[1.45] text-pretty italic text-bleu-nuit">&ldquo;Give yourself twice as long to get in shape and you can afford to eat out more, enjoy your training and learn what your body needs to stay in shape once you get there.&rdquo;</blockquote>
+                            </div>
+                        </section>
                     </div>
                 </main>
 
