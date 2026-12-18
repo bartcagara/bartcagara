@@ -6,6 +6,7 @@ import { PostHogProviderClient } from "./providers";
 import { PostHogPageView } from "@/components/analytics/PostHogPageView";
 import { ServiceWorkerRegistrar } from "@/components/pwa/ServiceWorkerRegistrar";
 import { Suspense } from "react";
+import { RELOAD_ON_MISSING_FILE } from "@/lib/reload-on-missing-file";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -71,6 +72,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: RELOAD_ON_MISSING_FILE }} />
+
         {/* Theme Color for Mobile Browsers */}
         <meta name="theme-color" content="#09071D" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

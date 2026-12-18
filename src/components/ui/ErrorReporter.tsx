@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { reloadOnce } from "@/lib/reload-on-missing-file";
 
 type ReporterProps = {
   /*  ⎯⎯ props are only provided on the global-error page ⎯⎯ */
   error?: Error & { digest?: string };
-  reset?: () => void;
 };
 
-export default function ErrorReporter({ error, reset }: ReporterProps) {
+export default function ErrorReporter({ error }: ReporterProps) {
   /* ─ instrumentation shared by every route ─ */
   const lastOverlayMsg = useRef("");
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -98,6 +98,11 @@ export default function ErrorReporter({ error, reset }: ReporterProps) {
     );
   }, [error]);
 
+  /* ─ a file missing while a new version goes live: reload, once ─ */
+  useEffect(() => {
+    if (error?.name === "ChunkLoadError") reloadOnce();
+  }, [error]);
+
   /* ─ ordinary pages render nothing ─ */
   if (!error) return null;
 
@@ -114,14 +119,13 @@ export default function ErrorReporter({ error, reset }: ReporterProps) {
               An unexpected error occurred. Please try refreshing the page.
             </p>
           </div>
-          {reset && (
-            <button
-              onClick={reset}
-              className="px-6 py-3 bg-foreground text-background font-bold rounded hover:opacity-90 transition-opacity"
-            >
-              Try Again
-            </button>
-          )}
+          {/* A full reload: React's reset can't fetch a file that failed to load. */}
+          <button
+            onClick={() => window.location.reload()}
+            className="px-6 py-3 bg-foreground text-background font-bold rounded hover:opacity-90 transition-opacity"
+          >
+            Try Again
+          </button>
           {process.env.NODE_ENV === "development" && (
             <details className="mt-4 text-left">
               <summary className="cursor-pointer text-sm text-muted-foreground hover:text-foreground">
