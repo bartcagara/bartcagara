@@ -8,7 +8,7 @@ const NEAR_MARGIN = '800px 0px'
 
 /*
  * Cal.com's own style variables (names as in its stylesheet, without the --),
- * so the booker inside /book's frame looks like the rest of the site: square
+ * so the booker inside the frame on /book and the home page looks like the rest of the site: square
  * corners, navy text, and the days he can pick in a tint of the accent.
  */
 const FRAMED_CSS_VARS = {
@@ -34,8 +34,10 @@ const FRAMED_CSS_VARS = {
  * `forwardUtm` hands the page's utm_* parameters to the booker, so Cal.com
  * keeps them on the booking (/book uses it).
  *
- * `hideDetails` drops Cal.com's own event panel (/book says it all itself)
- * and matches the booker to the frame /book puts around it.
+ * `hideDetails` drops Cal.com's own event panel (/book and the home page say
+ * it all themselves) and matches the booker to the frame around it. The booking
+ * popup shares the namespace, so on the home page it takes the same look once
+ * this calendar has loaded.
  */
 export function CalendarEmbed({
   forwardUtm = false,

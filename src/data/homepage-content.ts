@@ -312,7 +312,7 @@ export const HOMEPAGE_CONTENT = {
   finalCta: {
     label: "The decision",
     title: "Make this the last restart.",
-    intro: "January comes and goes, and there's nothing to restart. Pick a time below. You tell me the whole story, and I'll show you what keeps ending your restarts and how to make this one your last. If I'm not the right coach for you, I'll tell you.",
+    intro: "January comes and goes, and there's nothing to restart. Pick a time. You tell me the whole story, and I'll show you what keeps ending your restarts and how to make this one your last. If I'm not the right coach for you, I'll tell you.",
   },
 
   briefing: {
