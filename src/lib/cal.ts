@@ -4,7 +4,7 @@
  * Nothing of Cal.com's loads until it is wanted: a visitor presses a booking
  * button (CalScript), or reaches a calendar on the page (CalendarEmbed: /book
  * and /brief/confirmed on arrival, the home page's last section on scrolling
- * near it). Both go through bootCal().
+ * towards it). Both go through bootCal().
  * Change the event or layout here, nowhere else.
  */
 export const CAL_LINK = "bartcagara/discovery-call";

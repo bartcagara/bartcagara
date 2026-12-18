@@ -3,8 +3,13 @@ import { useEffect, useRef } from 'react'
 import { CAL_LINK, bootCal, getCalNamespace } from '@/lib/cal'
 
 const EMBED_ELEMENT_ID = 'my-cal-inline-discovery-call'
-/* Cal's booker takes a couple of seconds to draw; start about a screen ahead. */
-const NEAR_MARGIN = '800px 0px'
+/*
+ * Cal's booker takes one to two seconds, nearly all of it Cal's own server, so
+ * start well ahead (8 to 10 screens): it is drawn before even a fast scroller
+ * arrives. Not on page load: the privacy notice says Cal.com loads only for
+ * someone scrolling towards a calendar.
+ */
+const NEAR_MARGIN = '8000px 0px'
 
 /*
  * Cal.com's own style variables (names as in its stylesheet, without the --),
@@ -27,9 +32,9 @@ const FRAMED_CSS_VARS = {
  * /brief/confirmed at once, the calendar being what the visitor came for.
  * bootCal() defines the namespace synchronously.
  *
- * `loadWhenNear` (the home page's last section) waits until the visitor has
- * scrolled close to it, so it is ready when he arrives and nothing goes to
- * Cal.com for anyone who doesn't get there.
+ * `loadWhenNear` (the home page's last section) waits until the visitor is
+ * a few screens into the page, so it is ready when he arrives and nothing goes
+ * to Cal.com for anyone who leaves before that.
  *
  * `forwardUtm` hands the page's utm_* parameters to the booker, so Cal.com
  * keeps them on the booking (/book uses it).

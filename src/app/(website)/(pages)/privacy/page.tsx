@@ -28,7 +28,7 @@ export default function PrivacyPage() {
     return (
         <article className="prose prose-slate text-bleu-nuit/80">
             <h1 className="heading-section mb-8 text-bleu-nuit">Privacy Notice</h1>
-            <p className="text-sm text-bleu-nuit/70 mb-8 italic">Last updated November 20, 2026.</p>
+            <p className="text-sm text-bleu-nuit/70 mb-8 italic">Last updated December 18, 2026.</p>
 
             <H2>Who we are</H2>
             <P>
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
                 We use PostHog (EU) to learn which pages and links work: the pages you open, the post or link that brought you, your browser, device and language, and your internet address. It stores nothing on your device and never reads the words on buttons or what you type, and visitors aren&rsquo;t identified by name. Cloudflare delivers the site and protects it against attacks. We rely on our legitimate interest in running and improving the site (Article 6(1)(f)), and you can object.
             </P>
             <P>
-                Cal.com loads when you open a booking calendar, or scroll to one, and YouTube when you press play on a video. Each sees your internet address and works under its own terms. Cal.com sets a security cookie and runs its own error tracking and analytics.
+                Cal.com loads when you open a booking calendar, or scroll towards one, and YouTube when you press play on a video. Each sees your internet address and works under its own terms. Cal.com sets a security cookie and runs its own error tracking and analytics.
             </P>
 
             <H2>Writing to us</H2>
