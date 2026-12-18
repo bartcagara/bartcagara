@@ -127,10 +127,6 @@ export default function BookPage() {
                                 </li>
                             ))}
                         </ul>
-
-                        <p className="mt-5 text-pretty leading-[1.45]">
-                            <strong>The call is free.</strong> If we work together, coaching starts at $290 a week.
-                        </p>
                     </div>
 
                     <div id="book-call" className="mt-8 lg:mt-0 lg:row-span-2 min-w-0">
@@ -140,7 +136,7 @@ export default function BookPage() {
                     <div className="mt-10 space-y-7 lg:mt-9 lg:border-t lg:border-bleu-nuit/15 lg:pt-8">
                         {QUOTES.map((quote) => (
                             <figure key={quote.name}>
-                                <blockquote className="leading-[1.5] text-pretty">&ldquo;{quote.text}&rdquo;</blockquote>
+                                <blockquote className="leading-[1.5] text-pretty italic">&ldquo;{quote.text}&rdquo;</blockquote>
                                 <figcaption className="mt-3 flex items-center gap-3 text-sm">
                                     <Image src={quote.avatar} alt="" width={84} height={84} className="h-9 w-9 rounded-full object-cover" />
                                     <span>
