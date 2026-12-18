@@ -6,6 +6,22 @@ const EMBED_ELEMENT_ID = 'my-cal-inline-discovery-call'
 /* Cal's booker takes a couple of seconds to draw; start about a screen ahead. */
 const NEAR_MARGIN = '800px 0px'
 
+/*
+ * Cal.com's own style variables (names as in its stylesheet, without the --),
+ * so the booker inside /book's frame looks like the rest of the site: square
+ * corners, navy text, and the days he can pick in a tint of the accent.
+ */
+const FRAMED_CSS_VARS = {
+  light: {
+    'cal-brand': '#09071D',
+    'cal-text-emphasis': '#09071D',
+    'cal-bg-emphasis': '#D7E3ED',
+    'cal-border-booker': 'transparent',
+    radius: '0px',
+  },
+  dark: { 'cal-brand': '#F9FAFB' },
+}
+
 /**
  * Renders the inline Cal.com calendar, loading Cal.com itself: on /book and
  * /brief/confirmed at once, the calendar being what the visitor came for.
@@ -18,7 +34,8 @@ const NEAR_MARGIN = '800px 0px'
  * `forwardUtm` hands the page's utm_* parameters to the booker, so Cal.com
  * keeps them on the booking (/book uses it).
  *
- * `hideDetails` drops Cal.com's own event panel: /book says it all itself.
+ * `hideDetails` drops Cal.com's own event panel (/book says it all itself)
+ * and matches the booker to the frame /book puts around it.
  */
 export function CalendarEmbed({
   forwardUtm = false,
@@ -37,7 +54,13 @@ export function CalendarEmbed({
             [...new URLSearchParams(window.location.search)].filter(([key]) => key.startsWith('utm_'))
           )
         : {}
-      if (hideDetails) getCalNamespace()?.('ui', { hideEventTypeDetails: true, layout: 'month_view' })
+      if (hideDetails) {
+        getCalNamespace()?.('ui', {
+          hideEventTypeDetails: true,
+          layout: 'month_view',
+          cssVarsPerTheme: FRAMED_CSS_VARS,
+        })
+      }
       getCalNamespace()?.('inline', {
         elementOrSelector: `#${EMBED_ELEMENT_ID}`,
         config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', ...utm },
@@ -66,7 +89,7 @@ export function CalendarEmbed({
   return (
     <div
       id={EMBED_ELEMENT_ID}
-      className={hideDetails ? 'w-full min-h-[368px]' : 'w-full min-h-[700px]'}
+      className={hideDetails ? 'w-full min-h-[364px] lg:min-h-[496px] xl:min-h-[674px]' : 'w-full min-h-[700px]'}
     />
   )
 }

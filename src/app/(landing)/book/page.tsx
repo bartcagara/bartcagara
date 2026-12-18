@@ -107,7 +107,7 @@ export default function BookPage() {
             </header>
 
             <div className="flex-1 px-6 md:px-12 pt-8 pb-20 lg:pt-12 md:pb-24">
-                <div className="max-w-6xl mx-auto grid gap-x-12 xl:gap-x-16 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:items-start">
+                <div className="max-w-6xl mx-auto grid gap-x-12 xl:gap-x-16 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start">
                     <div>
                         <h1 className="text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-black tracking-[-0.04em] leading-[1.02] text-balance">
                             You&apos;ve been in shape before.{" "}
@@ -129,7 +129,7 @@ export default function BookPage() {
                         </ul>
                     </div>
 
-                    <div id="book-call" className="mt-8 lg:mt-0 lg:row-span-2 min-w-0">
+                    <div id="book-call" className="mt-8 lg:mt-0 lg:row-span-2 min-w-0 border-2 border-bleu-nuit bg-white shadow-brutal-md">
                         <CalendarEmbed forwardUtm hideDetails />
                     </div>
 
