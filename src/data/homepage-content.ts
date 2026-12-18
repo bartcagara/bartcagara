@@ -5,7 +5,7 @@
  */
 
 /** The booking button, everywhere on the site (hero, header, menu, between sections). */
-export const BOOK_BUTTON = "Book free audit";
+export const BOOK_BUTTON = "Book Restart Audit";
 
 /**
  * The hero (Bart, 2 Dec, after Martin's workshop and three Fable rounds): his
