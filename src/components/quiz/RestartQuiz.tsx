@@ -21,6 +21,7 @@ import {
 import { scoreQuiz, type QuizScore } from "@/lib/quiz-score";
 import { usePostHogClient } from "@/lib/posthog-context";
 import { OptinForm } from "@/components/newsletter/OptinForm";
+import { AFTER_TITLE, BEFORE_BOX, BODY, HEADING, NOTE, SUBHEADING, HEADLINE, keepEnd } from "@/components/landing/style";
 import { MicroHeading, PROSE, Para, ResultHeading, ThisWeek, fillBody } from "./ResultParts";
 
 /** 0 is the start screen, 1 to 8 the questions, 9 the result. */
@@ -176,7 +177,7 @@ export function RestartQuiz() {
                 <div className="h-full bg-bleu-accent transition-[width] duration-300" style={{ width: `${(step / QUESTIONS.length) * 100}%` }} />
             </div>
 
-            <h1 className="mt-8 md:mt-10 text-[clamp(1.625rem,7.5vw,2.25rem)] md:text-[2.5rem] font-black tracking-[-0.04em] leading-[1.05] text-balance">
+            <h1 className={`mt-8 md:mt-10 ${HEADING} text-balance`}>
                 {question.text}
             </h1>
 
@@ -199,8 +200,8 @@ export function RestartQuiz() {
 
 function StartScreen({ onStart }: { onStart: () => void }) {
     return (
-        <div className="md:pt-2">
-            <h1 className="text-[clamp(2rem,9.5vw,3rem)] md:text-[3.25rem] font-black tracking-[-0.04em] leading-[0.98] text-balance md:[text-wrap:wrap]">
+        <div>
+            <h1 className={HEADLINE}>
                 {/* One sentence per line, the second in the accent blue, as on the share card. */}
                 {COPY.startHeadline.split(/(?<=\.) /).map((sentence, i) => (
                     <span key={sentence} className={`block text-balance ${i > 0 ? "text-bleu-accent" : ""}`}>
@@ -208,9 +209,9 @@ function StartScreen({ onStart }: { onStart: () => void }) {
                     </span>
                 ))}
             </h1>
-            <p className="mt-5 md:mt-6 text-[1.0625rem] md:text-xl leading-[1.45] text-pretty font-medium text-bleu-nuit/75">{COPY.startIntro}</p>
+            <p className={`${AFTER_TITLE} ${BODY}`}>{keepEnd(COPY.startIntro)}</p>
             {/* The four types as cards, like the homepage's types section. */}
-            <ol className="mt-5 md:mt-6 grid grid-cols-2 gap-3 md:gap-4">
+            <ol className={`${BEFORE_BOX} grid grid-cols-2 gap-3 md:gap-4`}>
                 {Object.values(RESULTS).map((type, i) => (
                     <li key={type.name} className="flex items-center gap-2.5 border-2 border-bleu-nuit bg-white shadow-brutal-md px-3.5 py-3 md:px-4 md:py-3.5">
                         <span className="text-xs md:text-sm font-bold text-bleu-accent">0{i + 1}</span>
@@ -218,11 +219,11 @@ function StartScreen({ onStart }: { onStart: () => void }) {
                     </li>
                 ))}
             </ol>
-            <p className="mt-5 md:mt-6 text-[1.0625rem] md:text-xl leading-[1.45] text-pretty font-medium text-bleu-nuit/75">{COPY.startAfter}</p>
+            <p className={`${BEFORE_BOX} ${BODY}`}>{keepEnd(COPY.startAfter)}</p>
             <button
                 type="button"
                 onClick={onStart}
-                className={`mt-7 md:mt-8 ${BUTTON_BASE} ${BUTTON_SIZE.md} ${BUTTON_VARIANT.dark}`}
+                className={`${BEFORE_BOX} ${BUTTON_BASE} ${BUTTON_SIZE.md} ${BUTTON_VARIANT.dark}`}
             >
                 <LayoutGrid className={BUTTON_ICON.md} strokeWidth={ICON_STROKE} aria-hidden="true" />
                 {COPY.startButton}
@@ -307,8 +308,8 @@ function Gate({ score, onGated }: { score: QuizScore; onGated: () => void }) {
 
     return (
         <div ref={boxRef} className="bg-bleu-fumee border-t-4 border-bleu-nuit px-5 py-6 md:px-8 md:py-8">
-            <h2 className="text-xl md:text-2xl font-black tracking-[-0.03em] leading-tight">{COPY.gateHeading}</h2>
-            <p className="mt-3 text-base md:text-lg leading-[1.45] text-pretty font-medium text-bleu-nuit/75">
+            <h2 className={SUBHEADING}>{COPY.gateHeading}</h2>
+            <p className={`mt-3 ${BODY}`}>
                 {COPY.gateLine.replace("{name}", RESULTS[score.primary].name).replace("{end}", RESULTS[score.primary].gateEnd)}
             </p>
             <div className="mt-6">
@@ -327,7 +328,7 @@ function Gate({ score, onGated }: { score: QuizScore; onGated: () => void }) {
                     }}
                     onSuccess={onGated}
                     successContent={null}
-                    note={<p className="mt-4 text-sm leading-normal text-pretty text-bleu-nuit/60">{COPY.gateNote}</p>}
+                    note={<p className={`mt-4 ${NOTE}`}>{COPY.gateNote}</p>}
                 />
             </div>
         </div>

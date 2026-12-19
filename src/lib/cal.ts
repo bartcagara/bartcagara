@@ -3,7 +3,7 @@
  *
  * Nothing of Cal.com's loads until it is wanted: a visitor presses a booking
  * button (BookingPopup), or reaches a booking box on the page (TimePicker on
- * /book and the home page's last section, CalendarEmbed on /brief/confirmed).
+ * /book, /brief/confirmed and the home page's last section).
  * All go through bootCal().
  * Change the event or layout here, nowhere else.
  */

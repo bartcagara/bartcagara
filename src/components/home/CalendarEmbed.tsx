@@ -76,7 +76,7 @@ function slotConfig({ start, timeZone }: ChosenSlot) {
 
 /**
  * Renders the inline Cal.com calendar, loading Cal.com itself: on /book and
- * /brief/confirmed at once, the calendar being what the visitor came for.
+ * /brief/confirmed at once (through TimePicker), the calendar being what the visitor came for.
  * bootCal() defines the namespace synchronously.
  *
  * `loadWhenNear` (the home page's last section) waits until the visitor is

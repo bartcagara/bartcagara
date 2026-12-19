@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COPY, DISRUPTION, RESULTS, RESULT_TYPES, type QuizResult } from "@/data/quiz";
-import { QuizFrame } from "@/components/quiz/QuizFrame";
+import { LandingFrame } from "@/components/landing/LandingFrame";
 import { MicroHeading, PROSE, Para, ResultHeading, ThisWeek, fillBody } from "@/components/quiz/ResultParts";
 
 /**
@@ -42,7 +42,7 @@ export default async function QuizResultPage({ params }: { params: Promise<{ typ
     const body = fillBody(result, DISRUPTION.travels);
 
     return (
-        <QuizFrame>
+        <LandingFrame label={COPY.headerLabel}>
             <article>
                 <ResultHeading result={result} label={COPY.typePageLabel} />
                 <section className="mt-10">
@@ -57,6 +57,6 @@ export default async function QuizResultPage({ params }: { params: Promise<{ typ
                     <ThisWeek result={result} />
                 </div>
             </article>
-        </QuizFrame>
+        </LandingFrame>
     );
 }

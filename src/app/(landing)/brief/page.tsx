@@ -1,7 +1,8 @@
+import { LandingFrame } from "@/components/landing/LandingFrame";
+import { Quote } from "@/components/landing/Quote";
+import { AFTER_TITLE, BEFORE_BOX, BODY, LABEL, NOTE, HEADLINE, keepEnd } from "@/components/landing/style";
 import { OptinForm } from "@/components/newsletter/OptinForm";
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 
 const TITLE = "Get in shape one last time | Founder's Fitness Brief";
 const DESCRIPTION =
@@ -94,83 +95,41 @@ export default function BriefPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <div className="min-h-screen flex flex-col bg-gray-50 text-bleu-nuit">
-                <header className="px-6 md:px-12">
-                    <div className="max-w-6xl mx-auto h-[72px] md:h-24 [@media(max-height:500px)]:h-16 flex items-center justify-between border-b-2 border-bleu-nuit">
-                        {/* SectionBadge's label with a 2px shadow instead of 4px */}
-                        <span className="inline-block -rotate-1 whitespace-nowrap bg-bleu-accent text-white font-mono text-xs uppercase tracking-normal px-3 py-1 shadow-[2px_2px_0_0_var(--bleu-nuit)]">Founder&apos;s Fitness Brief</span>
-                        <span className="flex items-center gap-3 text-sm font-bold uppercase tracking-[-0.02em]">
-                            <span className="hidden sm:flex flex-col items-end gap-1">
-                                Bart Cagara
-                                <span className="text-xs font-medium normal-case tracking-normal text-bleu-nuit/60">Fitness Coach to Founders</span>
-                            </span>
-                            <Image
-                                src="/images/bart-headshot.jpg"
-                                alt="Bart Cagara"
-                                width={224}
-                                height={224}
-                                priority
-                                className="w-10 h-10 rounded-full object-cover border-2 border-bleu-nuit"
-                            />
-                        </span>
+            <LandingFrame label="Founder's Fitness Brief">
+                {/* Two lines on phones, one from md up. */}
+                <h1 className={HEADLINE}>
+                    Get in shape{" "}
+                    <span className="block md:inline text-bleu-accent">one last time.</span>
+                </h1>
+
+                <p className={`${AFTER_TITLE} ${BODY}`}>
+                    <strong className="block mb-2 font-bold text-bleu-nuit">{keepEnd("For the founder who is 4 weeks into eating clean and already waiting to fail.")}</strong>
+                    {keepEnd("Every Thursday, I show you what I'd look at if we were working together, so you can make better decisions about your own training and nutrition.")}
+                </p>
+
+                <div className={BEFORE_BOX}>
+                    <OptinForm
+                        submitLabel="Send me Thursday’s Brief"
+                        layout="joined"
+                        compact
+                        note={
+                            <p className={`mt-4 ${NOTE}`}>
+                                <span className="font-bold uppercase tracking-[-0.02em] text-bleu-nuit">Warning:</span>{" "}
+                                if you&apos;re after basic fitness tips, this ain&apos;t it. This is for men who fall off every time there&apos;s a trip, a merger or a sick kid.
+                            </p>
+                        }
+                    />
+                </div>
+
+                <section aria-labelledby="recent-issues" className="mt-10 pt-[26px] border-t border-bleu-nuit/15">
+                    <h2 id="recent-issues" className={LABEL}>From recent issues</h2>
+                    <div className="divide-y divide-bleu-nuit/15">
+                        {EXCERPTS.map((excerpt) => (
+                            <Quote key={excerpt} text={excerpt} />
+                        ))}
                     </div>
-                </header>
-
-                {/* One 640px column, the same as /quiz (Astra and Bart, 19 Dec). */}
-                <main className="flex-1 px-6 md:px-12 pt-8 pb-16 md:pt-12 md:pb-20">
-                    <div className="max-w-[640px] mx-auto">
-                        {/* Two lines on phones, one from md up. */}
-                        <h1 className="text-[clamp(2rem,9.5vw,3rem)] md:text-5xl font-black tracking-[-0.04em] leading-[0.98]">
-                            Get in shape{" "}
-                            <span className="block md:inline text-bleu-accent">one last time.</span>
-                        </h1>
-
-                        <p className="mt-5 md:mt-6 text-[1.0625rem] md:text-lg leading-[1.45] md:leading-normal text-pretty text-bleu-nuit/75">
-                            <strong className="block mb-2 md:text-xl md:leading-[1.45] font-bold text-wrap text-bleu-nuit">For the founder who is 4 weeks into eating clean and already waiting to fail.</strong>
-                            Every Thursday, I show you what I&apos;d look at if we were working together, so you can make better decisions about your own training and nutrition.
-                        </p>
-
-                        <div className="mt-[26px]">
-                            <OptinForm
-                                submitLabel="Send me Thursday’s Brief"
-                                layout="joined"
-                                compact
-                                note={
-                                    <p className="mt-4 text-sm leading-normal text-pretty text-bleu-nuit/60">
-                                        <span className="font-bold uppercase tracking-[-0.02em] text-bleu-nuit">Warning:</span>{" "}
-                                        if you&apos;re after basic fitness tips, this ain&apos;t it. This is for men who fall off every time there&apos;s a trip, a merger or a sick kid.
-                                    </p>
-                                }
-                            />
-                        </div>
-
-                        <section aria-labelledby="recent-issues" className="mt-10 pt-[26px] border-t border-bleu-nuit/15">
-                            <h2 id="recent-issues" className="text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">
-                                From recent issues
-                            </h2>
-                            <div className="divide-y divide-bleu-nuit/15">
-                                {EXCERPTS.map((excerpt) => (
-                                    <figure key={excerpt} className="flex gap-3 md:gap-4 py-6 last:pb-0">
-                                        <span aria-hidden="true" className="h-6 shrink-0 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
-                                        <blockquote className="text-[17px] md:text-lg leading-[1.5] text-pretty italic font-medium text-bleu-nuit">{excerpt}</blockquote>
-                                    </figure>
-                                ))}
-                            </div>
-                        </section>
-                    </div>
-                </main>
-
-                {/* The legal links sit out of the signup's way: one quiet line at the foot (Bart, 2026-11-08). */}
-                <footer className="px-6 md:px-12">
-                    <div className="max-w-6xl mx-auto py-6 flex items-center justify-between gap-6 border-t border-bleu-nuit/10 text-xs text-bleu-nuit/50">
-                        <span>&copy; {new Date().getFullYear()} Dad with Style OÜ</span>
-                        <nav aria-label="Legal" className="flex items-center gap-5">
-                            <Link href="/privacy" className="hover:text-bleu-nuit transition-colors">Privacy</Link>
-                            <Link href="/terms" className="hover:text-bleu-nuit transition-colors">Terms</Link>
-                        </nav>
-                    </div>
-                </footer>
-            </div>
+                </section>
+            </LandingFrame>
         </>
     );
 }

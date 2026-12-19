@@ -1,7 +1,9 @@
+import { LandingFrame } from "@/components/landing/LandingFrame";
+import { Quote } from "@/components/landing/Quote";
+import { AFTER_TITLE, BEFORE_BOX, BODY, HEADLINE, keepEnd } from "@/components/landing/style";
 import { TimePicker } from "@/components/home/TimePicker";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 const TITLE = "Book your Restart Audit | Bart Cagara";
 const SHARE_TITLE = "30 minutes, you and me. | Bart Cagara";
@@ -78,70 +80,37 @@ const QUOTES = [
  */
 export default function BookPage() {
     return (
-        <div className="min-h-screen flex flex-col bg-gray-50 text-bleu-nuit">
-            <header className="px-6 md:px-12">
-                <div className="max-w-6xl mx-auto h-[72px] md:h-24 [@media(max-height:500px)]:h-16 flex items-center justify-between border-b-2 border-bleu-nuit">
-                    {/* SectionBadge's label with a 2px shadow instead of 4px, as on /brief */}
-                    <span className="inline-block -rotate-1 whitespace-nowrap bg-bleu-accent text-white font-mono text-xs uppercase tracking-normal px-3 py-1 shadow-[2px_2px_0_0_var(--bleu-nuit)]">Restart Audit</span>
-                    <span className="flex items-center gap-3 text-sm font-bold uppercase tracking-[-0.02em]">
-                        <span className="hidden sm:flex flex-col items-end gap-1">
-                            Bart Cagara
-                            <span className="text-xs font-medium normal-case tracking-normal text-bleu-nuit/60">Fitness Coach to Founders</span>
-                        </span>
-                        <Image
-                            src="/images/bart-headshot.jpg"
-                            alt="Bart Cagara"
-                            width={224}
-                            height={224}
-                            priority
-                            className="w-14 h-14 rounded-full object-cover border-2 border-bleu-nuit"
-                        />
-                    </span>
-                </div>
-            </header>
+        <LandingFrame
+            label="Restart Audit"
+            legal={{ href: "https://getstack.to/health-data.html", text: "Consumer Health Data Privacy Policy" }}
+        >
+            <h1 className={HEADLINE}>
+                <span className="block">You&apos;ve been in <br className="md:hidden" />shape before.</span>{" "}
+                <span className="block text-bleu-accent">Let&apos;s find out <br className="md:hidden" />why it didn&apos;t last.</span>
+            </h1>
 
-            <div className="flex-1 px-6 md:px-12 pt-8 pb-20 lg:pt-12 md:pb-24">
-                <div className="max-w-[880px] mx-auto">
-                    <h1 className="text-[2.125rem] md:text-[2.875rem] lg:text-[3.25rem] font-black tracking-[-0.04em] leading-[1.04]">
-                        <span className="block">You&apos;ve been in <br className="md:hidden" />shape before.</span>{" "}
-                        <span className="block text-bleu-accent">Let&apos;s find out <br className="md:hidden" />why it didn&apos;t last.</span>
-                    </h1>
+            <p className={`${AFTER_TITLE} ${BODY}`}>
+                {keepEnd("Tell me what you've tried and where it fell apart. I'll tell you why I think it keeps happening, what I'd change first and whether I'm the right coach for you.")}
+                <strong className="block mt-2 font-bold text-bleu-nuit">30-minute video call with Bart</strong>
+            </p>
 
-                    <p className="mt-4 max-w-[800px] text-[1.0625rem] md:text-lg leading-[1.5] text-pretty text-bleu-nuit/80">
-                        Tell me what you&apos;ve tried and where it fell apart. I&apos;ll tell you why I think it keeps happening, what I&apos;d change first and whether I&apos;m the right coach for you.
-                    </p>
-                    <p className="mt-3 font-bold">30-minute video call with Bart</p>
-
-                    <div id="book-call" className="mt-6 lg:mt-7 border-2 border-bleu-nuit bg-white shadow-brutal-md">
-                        <TimePicker forwardUtm />
-                    </div>
-
-                    <div className="mt-10 space-y-7 lg:mt-12 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-x-12">
-                        {QUOTES.map((quote) => (
-                            <figure key={quote.name}>
-                                <blockquote className="leading-[1.5] text-pretty italic">&ldquo;{quote.text}&rdquo;</blockquote>
-                                <figcaption className="mt-3 flex items-center gap-3 text-sm">
-                                    <Image src={quote.avatar} alt="" width={84} height={84} className="h-9 w-9 rounded-full object-cover" />
-                                    <span>
-                                        <span className="block font-bold">{quote.name}</span>
-                                        <span className="block text-bleu-nuit/60">{quote.role}</span>
-                                    </span>
-                                </figcaption>
-                            </figure>
-                        ))}
-                    </div>
-                </div>
-
-                <p className="mt-12 text-center text-xs text-bleu-nuit/60">
-                    <Link href="/privacy" className="underline underline-offset-2 hover:text-bleu-accent transition-colors">
-                        Privacy notice
-                    </Link>
-                    <span aria-hidden="true" className="mx-2">·</span>
-                    <a href="https://getstack.to/health-data.html" className="underline underline-offset-2 hover:text-bleu-accent transition-colors">
-                        Consumer Health Data Privacy Policy
-                    </a>
-                </p>
+            <div id="book-call" className={`${BEFORE_BOX} border-2 border-bleu-nuit bg-white shadow-brutal-md`}>
+                <TimePicker forwardUtm />
             </div>
-        </div>
+
+            <div className="mt-10 border-t border-bleu-nuit/15 divide-y divide-bleu-nuit/15">
+                {QUOTES.map((quote) => (
+                    <Quote key={quote.name} text={quote.text}>
+                        <figcaption className="mt-4 flex items-center gap-3 text-sm">
+                            <Image src={quote.avatar} alt="" width={84} height={84} className="h-9 w-9 rounded-full object-cover" />
+                            <span>
+                                <span className="block font-bold">{quote.name}</span>
+                                <span className="block text-bleu-nuit/60">{quote.role}</span>
+                            </span>
+                        </figcaption>
+                    </Quote>
+                ))}
+            </div>
+        </LandingFrame>
     );
 }

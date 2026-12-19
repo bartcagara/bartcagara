@@ -198,7 +198,7 @@ export function TimePicker({
               const visible = open ? day.times : pickTimes(day.times)
               return (
                 <section key={day.key} className="border-t border-bleu-nuit/20 pt-4 pb-3" aria-label={formatDay(day.times[0], timeZone)}>
-                  <h3 className="font-bold md:text-lg tracking-[-0.01em]">{formatDay(day.times[0], timeZone)}</h3>
+                  <h3 className="font-bold tracking-[-0.01em]">{formatDay(day.times[0], timeZone)}</h3>
                   <div className={`mt-3 ${TIME_GRID}`}>
                     {visible.map((time) => (
                       <button

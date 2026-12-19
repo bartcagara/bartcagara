@@ -1,14 +1,11 @@
+import { BODY, HEADING, LABEL, SUBHEADING, HEADLINE } from "@/components/landing/style";
 import { COPY, type QuizResult } from "@/data/quiz";
 
-/** Body copy, as on /brief/confirmed. */
-export const PROSE = "space-y-5 text-lg md:text-xl leading-[1.45] text-pretty font-medium text-bleu-nuit/75";
-
-/** The small label style of /brief/confirmed ("What's next"). */
-const MICRO = "text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70";
+export const PROSE = `space-y-5 ${BODY}`;
 
 /** A short plain heading over one part of the result. */
 export function MicroHeading({ children }: { children: React.ReactNode }) {
-    return <h2 className={`${MICRO} mb-3`}>{children}</h2>;
+    return <h2 className={`${LABEL} mb-3`}>{children}</h2>;
 }
 
 /** Splits a line on **double stars** into plain and bold parts. */
@@ -51,11 +48,11 @@ export function Para({ text }: { text: string }) {
 export function ResultHeading({ result, label }: { result: QuizResult; label: string }) {
     return (
         <>
-            <p className={MICRO}>{label}</p>
-            <h1 className="mt-3 text-[clamp(2.25rem,11vw,3rem)] md:text-[4rem] font-black tracking-[-0.04em] leading-[0.98] text-balance">
+            <p className={LABEL}>{label}</p>
+            <h1 className={`mt-3 ${HEADLINE} text-balance`}>
                 {result.name}
             </h1>
-            <p className="mt-4 text-[clamp(1.375rem,6vw,1.75rem)] md:text-[2rem] font-black tracking-[-0.03em] leading-[1.1] text-bleu-accent text-balance">
+            <p className={`mt-4 ${SUBHEADING} text-bleu-accent text-balance`}>
                 {result.headline}
             </p>
         </>
@@ -66,7 +63,7 @@ export function ResultHeading({ result, label }: { result: QuizResult; label: st
 export function ThisWeek({ result, note, lines }: { result: QuizResult; note?: React.ReactNode; lines?: string[] }) {
     return (
         <section className="border-t-2 border-bleu-nuit pt-8" aria-labelledby="this-week">
-            <h2 id="this-week" className="text-[clamp(1.75rem,8vw,2.25rem)] md:text-[2.75rem] font-black tracking-[-0.04em] leading-[1.02]">
+            <h2 id="this-week" className={HEADING}>
                 {COPY.thisWeekHeading}
             </h2>
             {note}

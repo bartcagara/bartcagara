@@ -43,7 +43,7 @@ export function BookingPopup() {
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-white text-bleu-nuit outline-none backdrop:bg-bleu-nuit/80 md:m-auto md:h-fit md:max-h-[calc(100dvh-3rem)] md:w-[calc(100%-3rem)] md:max-w-[880px] md:border-2 md:border-white md:shadow-brutal-md"
+      className="m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-white text-bleu-nuit outline-none backdrop:bg-bleu-nuit/80 md:m-auto md:h-fit md:max-h-[calc(100dvh-3rem)] md:w-[calc(100%-3rem)] md:max-w-[640px] md:border-2 md:border-white md:shadow-brutal-md"
     >
       <div className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 bg-bleu-nuit pl-4 pr-1 text-white md:pl-8 md:pr-5">
         <p className="font-bold">30-minute video call with Bart</p>

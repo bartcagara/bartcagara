@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { COPY } from "@/data/quiz";
-import { QuizFrame } from "@/components/quiz/QuizFrame";
+import { LandingFrame } from "@/components/landing/LandingFrame";
 import { plainText } from "@/components/quiz/ResultParts";
 import { RestartQuiz } from "@/components/quiz/RestartQuiz";
 
@@ -54,8 +54,8 @@ export const metadata: Metadata = {
 
 export default function QuizPage() {
     return (
-        <QuizFrame>
+        <LandingFrame label={COPY.headerLabel}>
             <RestartQuiz />
-        </QuizFrame>
+        </LandingFrame>
     );
 }
