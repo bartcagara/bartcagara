@@ -74,11 +74,18 @@ const jsonLd = {
     }
 };
 
+/* Word for word from recent issues of the Brief. */
+const EXCERPTS = [
+    "Saving calories for the weekend is some of the worst dieting advice you can follow. Eating more during the week can help you sleep better, train better and make better decisions when the weekend comes.",
+    "One of the first things I'd ask you about your training program is what you're planning to stop doing once you're happy with how you look. I'd be curious how much of it we could get rid of today.",
+    "Give yourself twice as long to get in shape and you can eat out more, enjoy your training and learn how to keep the result. Rush it, and all you learn is how to lose weight in a way you cannot maintain.",
+];
+
 
 /**
  * The newsletter signup page (/briefing-optin redirects here). It picks up
  * where the LinkedIn post that sent the reader here left off: same promise,
- * same warning. Three lines from Bart's issues sit where the reader DM was (Bart, 15 Dec). The copy is Bart's.
+ * same warning. Three lines from Bart's issues sit under the signup. The copy is Bart's.
  */
 export default function BriefPage() {
     return (
@@ -109,50 +116,43 @@ export default function BriefPage() {
                     </div>
                 </header>
 
-                <main className="flex-1 flex items-center px-6 md:px-12 pt-10 pb-12 md:py-16 [@media(max-height:500px)]:py-6">
-                    <div className="w-full max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_400px] gap-16 xl:gap-24 items-center">
-                        <div className="max-w-[600px]">
-                            <h1 className="text-[clamp(1.75rem,9.4vw,2.375rem)] md:text-[3.5rem] lg:text-[3rem] xl:text-[4rem] [@media(max-height:500px)]:text-[2.25rem] font-black tracking-[-0.04em] leading-[0.98] text-balance">
-                                Get in shape{" "}
-                                <span className="block text-bleu-accent">one last time.</span>
-                            </h1>
+                {/* One 640px column, the same as /quiz (Astra and Bart, 19 Dec). */}
+                <main className="flex-1 px-6 md:px-12 pt-8 pb-16 md:pt-12 md:pb-20">
+                    <div className="max-w-[640px] mx-auto">
+                        <h1 className="text-[clamp(2rem,9.5vw,3rem)] md:text-[3.25rem] font-black tracking-[-0.04em] leading-[0.98]">
+                            Get in shape{" "}
+                            <span className="block text-bleu-accent">one last time.</span>
+                        </h1>
 
-                            <p className="mt-4 md:mt-6 text-lg md:text-2xl [@media(max-height:500px)]:mt-3 [@media(max-height:500px)]:text-lg leading-[1.45] text-pretty font-medium text-bleu-nuit/75 max-w-[30em]">
-                                <strong className="block mb-1 font-bold text-bleu-nuit">For the founder who is 4 weeks into eating clean and already waiting to fail.</strong>
-                                Every Thursday, I show you what I&apos;d look at if we were working together, so you can make better decisions about your own training and nutrition.
-                            </p>
+                        <p className="mt-5 md:mt-6 text-[1.0625rem] md:text-xl leading-[1.45] text-pretty font-medium text-bleu-nuit/75">
+                            <strong className="block mb-2 font-bold text-balance text-bleu-nuit">For the founder who is 4 weeks into eating clean and already waiting to fail.</strong>
+                            Every Thursday, I show you what I&apos;d look at if we were working together, so you can make better decisions about your own training and nutrition.
+                        </p>
 
-                            <div className="mt-10 md:mt-12 [@media(max-height:500px)]:mt-6">
-                                <OptinForm
-                                    submitLabel="Send me Thursday’s Brief"
-                                    layout="joined"
-                                    note={
-                                        <p className="mt-6 text-sm leading-normal text-pretty text-bleu-nuit/60 max-w-[34em]">
-                                            <span className="font-bold uppercase tracking-[-0.02em] text-bleu-nuit">Warning:</span>{" "}
-                                            if you&apos;re after basic fitness tips, this ain&apos;t it. This is for men who fall off every time there&apos;s a trip, a merger or a sick kid.
-                                        </p>
-                                    }
-                                />
-                            </div>
+                        <div className="mt-8">
+                            <OptinForm
+                                submitLabel="Send me Thursday’s Brief"
+                                layout="joined"
+                                note={
+                                    <p className="mt-5 text-sm leading-normal text-pretty text-bleu-nuit/60">
+                                        <span className="font-bold uppercase tracking-[-0.02em] text-bleu-nuit">Warning:</span>{" "}
+                                        if you&apos;re after basic fitness tips, this ain&apos;t it. This is for men who fall off every time there&apos;s a trip, a merger or a sick kid.
+                                    </p>
+                                }
+                            />
                         </div>
 
-                        <section aria-labelledby="recent-issues" className="w-full max-w-[400px]">
-                            <h2 id="recent-issues" className="mb-6 text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">
+                        <section aria-labelledby="recent-issues" className="mt-12 md:mt-14 pt-8 border-t border-bleu-nuit/15">
+                            <h2 id="recent-issues" className="text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">
                                 From recent issues
                             </h2>
                             <div className="divide-y divide-bleu-nuit/15">
-                                <figure className="pb-6">
-                                    <span aria-hidden="true" className="block h-6 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
-                                    <blockquote className="mt-1 text-lg md:text-[18px] leading-[1.5] text-pretty italic font-medium text-bleu-nuit">Saving calories for the weekend is some of the worst dieting advice you can follow. Eating more during the week can help you sleep better, train better and make better decisions when the weekend comes.</blockquote>
-                                </figure>
-                                <figure className="py-6">
-                                    <span aria-hidden="true" className="block h-6 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
-                                    <blockquote className="mt-1 text-lg md:text-[18px] leading-[1.5] text-pretty italic font-medium text-bleu-nuit">One of the first things I&apos;d ask you about your training program is what you&apos;re planning to stop doing once you&apos;re happy with how you look. I&apos;d be curious how much of it we could get rid of today.</blockquote>
-                                </figure>
-                                <figure className="pt-6">
-                                    <span aria-hidden="true" className="block h-6 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
-                                    <blockquote className="mt-1 text-lg md:text-[18px] leading-[1.5] text-pretty italic font-medium text-bleu-nuit">Give yourself twice as long to get in shape and you can eat out more, enjoy your training and learn how to keep the result. Rush it, and all you learn is how to lose weight in a way you cannot maintain.</blockquote>
-                                </figure>
+                                {EXCERPTS.map((excerpt) => (
+                                    <figure key={excerpt} className="flex gap-3 md:gap-4 py-6 last:pb-0">
+                                        <span aria-hidden="true" className="h-6 shrink-0 text-[48px] leading-[0.9] font-black text-bleu-accent select-none">&ldquo;</span>
+                                        <blockquote className="text-[17px] md:text-lg leading-[1.5] text-pretty italic font-medium text-bleu-nuit">{excerpt}</blockquote>
+                                    </figure>
+                                ))}
                             </div>
                         </section>
                     </div>
