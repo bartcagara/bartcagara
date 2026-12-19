@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { CAL_LINK, CAL_NAMESPACE, bootCal, getCalNamespace, type CalNamespace } from '@/lib/cal'
+import { CAL_NAMESPACE, RESTART_AUDIT, bootCal, getCalNamespace, type CalEvent, type CalNamespace } from '@/lib/cal'
 
 /*
  * Cal's booker takes one to two seconds, nearly all of it Cal's own server, so
@@ -50,10 +50,10 @@ function scrollToTimes(cal: CalNamespace, element: HTMLElement) {
 }
 
 /** "Eastern Time"; empty on a browser too old to name it. */
-function timeZoneName(): string {
+function timeZoneName(timeZone?: string): string {
   try {
     return (
-      new Intl.DateTimeFormat('en-US', { timeZoneName: 'longGeneric' })
+      new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longGeneric' })
         .formatToParts(new Date())
         .find((part) => part.type === 'timeZoneName')?.value ?? ''
     )
@@ -88,6 +88,8 @@ function slotConfig({ start, timeZone }: ChosenSlot) {
  *
  * `slot` opens straight on the booking form for that time (TimePicker uses it).
  *
+ * `timeZone` shows times in that zone instead of the visitor's own.
+ *
  * `hideDetails` drops Cal.com's own event panel (/book and the home page say
  * it all themselves) and matches the booker to the frame around it.
  */
@@ -97,7 +99,9 @@ export function CalendarEmbed({
   hideDetails = false,
   slot,
   namespace = CAL_NAMESPACE,
-}: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean; slot?: ChosenSlot; namespace?: string } = {}) {
+  event = RESTART_AUDIT,
+  timeZone: shownZone,
+}: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean; slot?: ChosenSlot; namespace?: string; event?: CalEvent; timeZone?: string } = {}) {
   const initialized = useRef(false)
   const container = useRef<HTMLDivElement>(null)
   const [timeZone, setTimeZone] = useState('')
@@ -126,11 +130,11 @@ export function CalendarEmbed({
       // useSlotsViewOnSmallScreen: in a narrower box it swaps the month for the
       // times, so every other day costs a step back (Bart, 19 Dec).
       // hideDetails drops Cal's time zone too, so we write it.
-      if (hideDetails && !slot) setTimeZone(timeZoneName())
+      if (hideDetails && !slot) setTimeZone(timeZoneName(shownZone))
       cal?.('inline', {
         elementOrSelector: container.current,
-        config: { layout: 'month_view', ...utm, ...(slot && slotConfig(slot)) },
-        calLink: CAL_LINK,
+        config: { layout: 'month_view', ...utm, ...(shownZone && { 'cal.tz': shownZone }), ...(slot && slotConfig(slot)) },
+        calLink: event.link,
       })
     }
 
@@ -150,7 +154,7 @@ export function CalendarEmbed({
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [forwardUtm, loadWhenNear, hideDetails, slot, namespace])
+  }, [forwardUtm, loadWhenNear, hideDetails, slot, namespace, event, shownZone])
 
   // The scroll margin keeps the fixed header off the first field when Cal
   // scrolls back up to the form.
@@ -162,7 +166,7 @@ export function CalendarEmbed({
         className={`w-full [&>cal-inline]:scroll-mt-24 ${hideDetails ? 'min-h-[364px] lg:min-h-[571px]' : 'min-h-[700px]'}`}
       />
       {timeZone && (
-        <p className="bg-white px-6 pb-5 text-center text-sm text-bleu-nuit/60">Times are in your time zone: {timeZone}</p>
+        <p className="bg-white px-6 pb-5 text-center text-sm text-bleu-nuit/60">Times are in {shownZone ? '' : 'your time zone: '}{timeZone}</p>
       )}
     </>
   )

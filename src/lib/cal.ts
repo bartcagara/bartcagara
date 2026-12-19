@@ -10,6 +10,16 @@
 export const CAL_LINK = "bartcagara/discovery-call";
 /** The same event's number, for reading its open times (lib/cal-slots.ts). */
 export const CAL_EVENT_TYPE_ID = 492404;
+export interface CalEvent {
+  link: string;
+  id: number;
+}
+export const RESTART_AUDIT: CalEvent = { link: CAL_LINK, id: CAL_EVENT_TYPE_ID };
+/**
+ * The same call without the questions, for the times Bart books a man himself
+ * (/quick). Same title, length, hours and Google Meet as the main event.
+ */
+export const QUICK_BOOKING: CalEvent = { link: "bartcagara/restart-audit", id: 5974525 };
 export const CAL_NAMESPACE = "discovery-call";
 /** The popup's own: Cal.com shows only one calendar or form per namespace on a page. */
 export const CAL_POPUP_NAMESPACE = "discovery-call-popup";

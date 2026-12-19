@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CalendarEmbed, type ChosenSlot } from '@/components/home/CalendarEmbed'
-import { CAL_NAMESPACE, bootCal, getCalNamespace } from '@/lib/cal'
+import { CAL_NAMESPACE, RESTART_AUDIT, bootCal, getCalNamespace, type CalEvent } from '@/lib/cal'
 import { TIMES_SHOWN, fetchOpenTimes, groupByDay, pickTimes } from '@/lib/cal-slots'
 
 /* As in CalendarEmbed: nothing goes to Cal.com until he is on his way to the box. */
@@ -39,10 +39,15 @@ export function TimePicker({
   forwardUtm = false,
   loadWhenNear = false,
   namespace = CAL_NAMESPACE,
+  event = RESTART_AUDIT,
+  startZone,
 }: {
   forwardUtm?: boolean
   loadWhenNear?: boolean
   namespace?: string
+  event?: CalEvent
+  /** The time zone to start on, instead of the visitor's own. */
+  startZone?: string
 }) {
   const box = useRef<HTMLDivElement>(null)
   const [times, setTimes] = useState<string[] | null>(null)
@@ -56,8 +61,8 @@ export function TimePicker({
   useEffect(() => {
     let cancelled = false
     const load = () => {
-      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-      fetchOpenTimes().then(
+      const zone = startZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone
+      fetchOpenTimes(event.id).then(
         (open) => {
           if (cancelled) return
           setTimeZone(zone)
@@ -89,7 +94,7 @@ export function TimePicker({
       cancelled = true
       observer.disconnect()
     }
-  }, [loadWhenNear])
+  }, [loadWhenNear, event, startZone])
 
   // Cal's form has its own Back button, which leads to Cal's month calendar.
   // Bring him back to our times instead: a route change followed by fresh times
@@ -136,7 +141,7 @@ export function TimePicker({
     return [...new Set([...US_ZONES, timeZone, ...all])]
   }, [timeZone])
 
-  if (failed) return <CalendarEmbed forwardUtm={forwardUtm} hideDetails namespace={namespace} />
+  if (failed) return <CalendarEmbed forwardUtm={forwardUtm} hideDetails namespace={namespace} event={event} timeZone={startZone} />
 
   if (slot) {
     return (
@@ -155,7 +160,7 @@ export function TimePicker({
             </button>
           </div>
         )}
-        <CalendarEmbed forwardUtm={forwardUtm} hideDetails slot={slot} namespace={namespace} />
+        <CalendarEmbed forwardUtm={forwardUtm} hideDetails slot={slot} namespace={namespace} event={event} />
       </div>
     )
   }

@@ -13,3 +13,6 @@
 # The old newsletter opt-in (live LinkedIn posts still link here) -> /brief
 /briefing-optin /brief 301
 /briefing-optin/ /brief 301
+
+# The private quick booking page, under the address first given to Astra
+/book/quick /quick 302

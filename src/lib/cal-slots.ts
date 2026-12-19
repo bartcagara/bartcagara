@@ -1,4 +1,3 @@
-import { CAL_EVENT_TYPE_ID } from "@/lib/cal";
 
 /**
  * The open times for the Restart Audit, read from Cal.com's public API (the same
@@ -18,11 +17,11 @@ export interface DayOfTimes {
   times: string[];
 }
 
-/** Every open start time in the next 60 days, earliest first. Throws when Cal.com can't be read. */
-export async function fetchOpenTimes(now = new Date()): Promise<string[]> {
+/** Every open start time of one Cal.com event in the next 60 days, earliest first. Throws when Cal.com can't be read. */
+export async function fetchOpenTimes(eventTypeId: number, now = new Date()): Promise<string[]> {
   const end = new Date(now.getTime() + DAYS_AHEAD * 86_400_000);
   const query = new URLSearchParams({
-    eventTypeId: String(CAL_EVENT_TYPE_ID),
+    eventTypeId: String(eventTypeId),
     start: now.toISOString(),
     end: end.toISOString(),
     timeZone: "UTC",
