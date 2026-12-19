@@ -1,6 +1,6 @@
 'use client'
-import { useEffect, useRef } from 'react'
-import { CAL_LINK, bootCal, getCalNamespace } from '@/lib/cal'
+import { useEffect, useRef, useState } from 'react'
+import { CAL_LINK, bootCal, getCalNamespace, type CalNamespace } from '@/lib/cal'
 
 const EMBED_ELEMENT_ID = 'my-cal-inline-discovery-call'
 /*
@@ -27,6 +27,43 @@ const FRAMED_CSS_VARS = {
   dark: { 'cal-brand': '#F9FAFB' },
 }
 
+/* Below this the times sit under the month instead of over it. Tailwind's md. */
+const PHONE = '(max-width: 767px)'
+/* The site's fixed header plus a little air, kept clear above the times. */
+const HEADER_CLEARANCE = 96
+
+/**
+ * On a phone, tapping a day scrolls down to its times. Cal scrolls by a fixed
+ * distance from wherever the page happens to be, which jumps past the first
+ * times unless the box's top is at the top of the screen. The distance is where
+ * the times start inside the box, so scroll to that spot instead. This runs
+ * after Cal's own listener and replaces its scroll.
+ */
+function scrollToTimes(cal: CalNamespace) {
+  cal('on', {
+    action: '__scrollByDistance',
+    callback: (event: { detail: { data: { distance: number } } }) => {
+      const frame = document.querySelector(`#${EMBED_ELEMENT_ID} iframe`)
+      if (!frame) return
+      const top = window.scrollY + frame.getBoundingClientRect().top + event.detail.data.distance
+      window.scrollTo({ top: top - HEADER_CLEARANCE, behavior: 'smooth' })
+    },
+  })
+}
+
+/** "Eastern Time"; empty on a browser too old to name it. */
+function timeZoneName(): string {
+  try {
+    return (
+      new Intl.DateTimeFormat('en-US', { timeZoneName: 'longGeneric' })
+        .formatToParts(new Date())
+        .find((part) => part.type === 'timeZoneName')?.value ?? ''
+    )
+  } catch {
+    return ''
+  }
+}
+
 /**
  * Renders the inline Cal.com calendar, loading Cal.com itself: on /book and
  * /brief/confirmed at once, the calendar being what the visitor came for.
@@ -50,6 +87,7 @@ export function CalendarEmbed({
   hideDetails = false,
 }: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean } = {}) {
   const initialized = useRef(false)
+  const [phoneTimeZone, setPhoneTimeZone] = useState('')
 
   useEffect(() => {
     const load = () => {
@@ -68,9 +106,17 @@ export function CalendarEmbed({
           cssVarsPerTheme: FRAMED_CSS_VARS,
         })
       }
-      getCalNamespace()?.('inline', {
+      const cal = getCalNamespace()
+      if (cal) scrollToTimes(cal)
+      // useSlotsViewOnSmallScreen lays a day's times over the month, pinned to
+      // the month's height: fine on a wide screen, but a phone cut most of them
+      // off (Bart, 19 Dec). Without it they sit under the month and Cal grows
+      // the box to fit them, and with hideDetails drops its time zone, so we write it.
+      const phone = window.matchMedia(PHONE).matches
+      if (phone && hideDetails) setPhoneTimeZone(timeZoneName())
+      cal?.('inline', {
         elementOrSelector: `#${EMBED_ELEMENT_ID}`,
-        config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', ...utm },
+        config: { layout: 'month_view', ...(phone ? {} : { useSlotsViewOnSmallScreen: 'true' }), ...utm },
         calLink: CAL_LINK,
       })
     }
@@ -93,10 +139,17 @@ export function CalendarEmbed({
     return () => observer.disconnect()
   }, [forwardUtm, loadWhenNear, hideDetails])
 
+  // The scroll margin keeps the fixed header off the first field when Cal
+  // scrolls back up to the form.
   return (
-    <div
-      id={EMBED_ELEMENT_ID}
-      className={hideDetails ? 'w-full min-h-[364px] lg:min-h-[496px] xl:min-h-[674px]' : 'w-full min-h-[700px]'}
-    />
+    <>
+      <div
+        id={EMBED_ELEMENT_ID}
+        className={`w-full [&>cal-inline]:scroll-mt-24 ${hideDetails ? 'min-h-[364px] lg:min-h-[496px] xl:min-h-[674px]' : 'min-h-[700px]'}`}
+      />
+      {phoneTimeZone && (
+        <p className="bg-white px-6 pb-5 text-center text-sm text-bleu-nuit/60">Times are in your time zone: {phoneTimeZone}</p>
+      )}
+    </>
   )
 }
