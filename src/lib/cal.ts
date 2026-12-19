@@ -8,6 +8,8 @@
  * Change the event or layout here, nowhere else.
  */
 export const CAL_LINK = "bartcagara/discovery-call";
+/** The same event's number, for reading its open times (lib/cal-slots.ts). */
+export const CAL_EVENT_TYPE_ID = 492404;
 export const CAL_NAMESPACE = "discovery-call";
 export const CAL_ORIGIN = "https://app.cal.com";
 export const CAL_CONFIG =

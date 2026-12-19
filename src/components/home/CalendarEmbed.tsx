@@ -27,8 +27,6 @@ const FRAMED_CSS_VARS = {
   dark: { 'cal-brand': '#F9FAFB' },
 }
 
-/* Below this the times sit under the month instead of over it. Tailwind's md. */
-const PHONE = '(max-width: 767px)'
 /* The site's fixed header plus a little air, kept clear above the times. */
 const HEADER_CLEARANCE = 96
 
@@ -64,6 +62,18 @@ function timeZoneName(): string {
   }
 }
 
+export interface ChosenSlot {
+  /** ISO start time. */
+  start: string
+  timeZone: string
+}
+
+/** Cal's own link parameters for opening its form on one time. */
+function slotConfig({ start, timeZone }: ChosenSlot) {
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date(start))
+  return { slot: start, date, month: date.slice(0, 7), 'cal.tz': timeZone }
+}
+
 /**
  * Renders the inline Cal.com calendar, loading Cal.com itself: on /book and
  * /brief/confirmed at once, the calendar being what the visitor came for.
@@ -76,6 +86,8 @@ function timeZoneName(): string {
  * `forwardUtm` hands the page's utm_* parameters to the booker, so Cal.com
  * keeps them on the booking (/book uses it).
  *
+ * `slot` opens straight on the booking form for that time (TimePicker uses it).
+ *
  * `hideDetails` drops Cal.com's own event panel (/book and the home page say
  * it all themselves) and matches the booker to the frame around it. The booking
  * popup shares the namespace, so on the home page it takes the same look once
@@ -85,9 +97,10 @@ export function CalendarEmbed({
   forwardUtm = false,
   loadWhenNear = false,
   hideDetails = false,
-}: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean } = {}) {
+  slot,
+}: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean; slot?: ChosenSlot } = {}) {
   const initialized = useRef(false)
-  const [phoneTimeZone, setPhoneTimeZone] = useState('')
+  const [timeZone, setTimeZone] = useState('')
 
   useEffect(() => {
     const load = () => {
@@ -108,15 +121,15 @@ export function CalendarEmbed({
       }
       const cal = getCalNamespace()
       if (cal) scrollToTimes(cal)
-      // useSlotsViewOnSmallScreen lays a day's times over the month, pinned to
-      // the month's height: fine on a wide screen, but a phone cut most of them
-      // off (Bart, 19 Dec). Without it they sit under the month and Cal grows
-      // the box to fit them, and with hideDetails drops its time zone, so we write it.
-      const phone = window.matchMedia(PHONE).matches
-      if (phone && hideDetails) setPhoneTimeZone(timeZoneName())
+      // Cal puts the times beside the month in a box over 768px wide and under it
+      // in a narrower one, and sizes the box to fit. Don't add
+      // useSlotsViewOnSmallScreen: in a narrower box it swaps the month for the
+      // times, so every other day costs a step back (Bart, 19 Dec).
+      // hideDetails drops Cal's time zone too, so we write it.
+      if (hideDetails && !slot) setTimeZone(timeZoneName())
       cal?.('inline', {
         elementOrSelector: `#${EMBED_ELEMENT_ID}`,
-        config: { layout: 'month_view', ...(phone ? {} : { useSlotsViewOnSmallScreen: 'true' }), ...utm },
+        config: { layout: 'month_view', ...utm, ...(slot && slotConfig(slot)) },
         calLink: CAL_LINK,
       })
     }
@@ -137,7 +150,7 @@ export function CalendarEmbed({
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [forwardUtm, loadWhenNear, hideDetails])
+  }, [forwardUtm, loadWhenNear, hideDetails, slot])
 
   // The scroll margin keeps the fixed header off the first field when Cal
   // scrolls back up to the form.
@@ -145,10 +158,10 @@ export function CalendarEmbed({
     <>
       <div
         id={EMBED_ELEMENT_ID}
-        className={`w-full [&>cal-inline]:scroll-mt-24 ${hideDetails ? 'min-h-[364px] lg:min-h-[496px] xl:min-h-[674px]' : 'min-h-[700px]'}`}
+        className={`w-full [&>cal-inline]:scroll-mt-24 ${hideDetails ? 'min-h-[364px] lg:min-h-[571px]' : 'min-h-[700px]'}`}
       />
-      {phoneTimeZone && (
-        <p className="bg-white px-6 pb-5 text-center text-sm text-bleu-nuit/60">Times are in your time zone: {phoneTimeZone}</p>
+      {timeZone && (
+        <p className="bg-white px-6 pb-5 text-center text-sm text-bleu-nuit/60">Times are in your time zone: {timeZone}</p>
       )}
     </>
   )

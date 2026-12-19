@@ -1,0 +1,62 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { TimePicker } from '@/components/home/TimePicker';
+import { groupByDay, pickTimes } from '@/lib/cal-slots';
+
+const at = (...times: string[]) => times.map((time) => `2026-12-21T${time}:00.000Z`);
+
+describe('pickTimes', () => {
+  it('shows every time on a short day', () => {
+    const times = at('11:30', '11:45', '12:00');
+    expect(pickTimes(times)).toEqual(times);
+  });
+
+  it('prefers whole and half hours, then the latest quarter hours', () => {
+    const times = at('11:30', '11:45', '12:00', '12:15', '12:30', '12:45', '13:00', '13:15', '14:30');
+    expect(pickTimes(times)).toEqual(at('11:30', '12:00', '12:30', '13:00', '13:15', '14:30'));
+  });
+
+  it('spreads a long day from its first time to its last', () => {
+    const times = at(...Array.from({ length: 10 }, (_, i) => [`${i + 10}:00`, `${i + 10}:30`]).flat());
+    const picked = pickTimes(times);
+    expect(new Set(picked).size).toBe(6);
+    expect(picked[0]).toBe(times[0]);
+    expect(picked[5]).toBe(times[19]);
+  });
+});
+
+it('puts a time on the day it falls on for the visitor', () => {
+  const late = ['2026-12-21T23:30:00.000Z'];
+  expect(groupByDay(late, 'America/New_York')[0].key).toBe('2026-12-21');
+  expect(groupByDay(late, 'Europe/Warsaw')[0].key).toBe('2026-12-22');
+});
+
+describe('TimePicker', () => {
+  const realFetch = global.fetch;
+  beforeAll(() => {
+    Element.prototype.scrollIntoView = jest.fn(); // jsdom has none
+  });
+  afterEach(() => {
+    global.fetch = realFetch;
+    document.getElementById('cal-init-script')?.remove();
+  });
+
+  it("opens Cal.com's form for the time he taps, and lets him change it", async () => {
+    const data = { '2026-12-21': at('15:00', '15:30').map((start) => ({ start })) };
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ data }) });
+    const { container } = render(<TimePicker />);
+    const buttons = await screen.findAllByRole('button', { name: /^\d+:\d\d\s[ap]m$/ });
+    expect(buttons).toHaveLength(2);
+    fireEvent.click(buttons[1]);
+    expect(container.querySelector('#my-cal-inline-discovery-call')).not.toBeNull();
+    fireEvent.click(screen.getByText('Change time'));
+    expect(screen.getByText('Choose a time')).toBeInTheDocument();
+  });
+
+  it("falls back to Cal.com's calendar when the times can't be read", async () => {
+    global.fetch = jest.fn().mockRejectedValue(new Error('down'));
+    const { container } = render(<TimePicker />);
+    await screen.findByText(/Times are in your time zone/);
+    expect(container.querySelector('#my-cal-inline-discovery-call')).not.toBeNull();
+    expect(screen.queryByText('Choose a time')).toBeNull();
+  });
+});
