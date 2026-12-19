@@ -119,14 +119,15 @@ export function TimePicker({
     return () => listeners.forEach((listener) => cal?.('off', listener))
   }, [slot, namespace])
 
-  // The form is taller than the times, and "More dates" sits at the bottom:
-  // after either, bring the top of the box back into view.
+  // The form is taller than the times, "More dates" sits at the bottom, and so
+  // does the form's own button: after each, bring the top of the box back into
+  // view, so a booking ends on "This meeting is scheduled".
   const moved = useRef(false)
   useEffect(() => {
     if (!moved.current && !slot && page === 0) return
     moved.current = true
     if (box.current && box.current.getBoundingClientRect().top < 96) box.current.scrollIntoView({ block: 'start' })
-  }, [slot, page])
+  }, [slot, page, booked])
 
   const days = useMemo(() => (times && timeZone ? groupByDay(times, timeZone) : []), [times, timeZone])
   const zones = useMemo(() => {
