@@ -71,7 +71,7 @@ export default function PrivacyPage() {
 
             <H2>If you are a coaching client</H2>
             <UL>
-                <li><strong>Your contract and payment:</strong> your name and email address, and your payment through Stripe. Stripe passes your name and email address to Zapier, which asks Stack to make your account and send your invite. Our contract with you (Article 6(1)(b)) and our accounting duties (Article 6(1)(c)).</li>
+                <li><strong>Your contract and payment:</strong> your name and email address, and your payment through Stripe. Stripe tells Stack&rsquo;s server about your payment, and Stack makes your account and sends your invite. If you already get our newsletter, Stack tells Kit, which sends it, that you are a client, so you stop getting sales emails. Our contract with you (Article 6(1)(b)) and our accounting duties (Article 6(1)(c)).</li>
                 <li><strong>Your coach sees your data.</strong> In the coaching console your coach sees everything you enter in Stack, photos included, and keeps notes about you that the app doesn&rsquo;t show you.</li>
                 <li><strong>Calls:</strong> recorded and transcribed by Google in our Google Workspace account, and you can ask us not to record yours. If you switch on call notes in Stack, Stack also sends the transcript to Anthropic under a data processing agreement, and keeps only the coaching points. To switch them off, use Settings in Stack, or tell your coach.</li>
                 <li><strong>Messages:</strong> your WhatsApp messages with your coach are saved to your coaching record. WhatsApp handles them under its own terms.</li>
