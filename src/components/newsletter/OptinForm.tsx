@@ -23,6 +23,8 @@ interface OptinFormProps {
   showFootnote?: boolean;
   variant?: Variant;
   layout?: Layout;
+  /** 60px tall, two equal halves, no icon (joined layout only; /brief). */
+  compact?: boolean;
   /** Shown under the form until signup succeeds (joined layout only). */
   note?: React.ReactNode;
   /** Kit form to subscribe into; defaults to the /brief form. */
@@ -48,6 +50,7 @@ export function OptinForm({
   showFootnote = true,
   variant = "light",
   layout = "stacked",
+  compact = false,
   note,
   kitForm = DEFAULT_KIT_FORM,
   firstName = false,
@@ -167,16 +170,16 @@ export function OptinForm({
               placeholder="Your email"
               required
               autoComplete="email"
-              className="w-full min-w-0 sm:flex-1 h-14 md:h-16 px-5 bg-transparent text-bleu-nuit text-lg font-medium placeholder:text-bleu-nuit/40 rounded-none outline-none"
+              className={`w-full min-w-0 sm:flex-1 h-14 ${compact ? "" : "md:h-16"} px-5 bg-transparent text-bleu-nuit text-lg font-medium placeholder:text-bleu-nuit/40 rounded-none outline-none`}
             />
             <button
               type="submit"
               disabled={isSubmitting}
               aria-busy={isSubmitting}
-              className="h-14 md:h-16 px-5 sm:px-8 inline-flex items-center justify-center gap-3 whitespace-nowrap bg-bleu-nuit text-white text-base sm:text-lg font-black uppercase tracking-tight hover:bg-bleu-charron transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className={`h-14 ${compact ? "px-5 sm:w-1/2 sm:text-[1.0625rem]" : "md:h-16 px-5 sm:px-8 sm:text-lg"} inline-flex items-center justify-center gap-3 whitespace-nowrap bg-bleu-nuit text-white text-base font-black uppercase tracking-tight hover:bg-bleu-charron transition-colors disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               {/* Heavier stroke so the line weight sits with the black caps */}
-              {!isSubmitting && <Mail className="w-5 h-5 md:w-6 md:h-6 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
+              {!isSubmitting && !compact && <Mail className="w-5 h-5 md:w-6 md:h-6 shrink-0" strokeWidth={2.5} aria-hidden="true" />}
               {isSubmitting ? "Subscribing..." : submitLabel}
             </button>
           </div>

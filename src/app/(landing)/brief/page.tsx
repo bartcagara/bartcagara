@@ -119,22 +119,24 @@ export default function BriefPage() {
                 {/* One 640px column, the same as /quiz (Astra and Bart, 19 Dec). */}
                 <main className="flex-1 px-6 md:px-12 pt-8 pb-16 md:pt-12 md:pb-20">
                     <div className="max-w-[640px] mx-auto">
-                        <h1 className="text-[clamp(2rem,9.5vw,3rem)] md:text-[3.25rem] font-black tracking-[-0.04em] leading-[0.98]">
+                        {/* Two lines on phones, one from md up. */}
+                        <h1 className="text-[clamp(2rem,9.5vw,3rem)] md:text-5xl font-black tracking-[-0.04em] leading-[0.98]">
                             Get in shape{" "}
-                            <span className="block text-bleu-accent">one last time.</span>
+                            <span className="block md:inline text-bleu-accent">one last time.</span>
                         </h1>
 
-                        <p className="mt-5 md:mt-6 text-[1.0625rem] md:text-xl leading-[1.45] text-pretty font-medium text-bleu-nuit/75">
-                            <strong className="block mb-2 font-bold text-balance text-bleu-nuit">For the founder who is 4 weeks into eating clean and already waiting to fail.</strong>
+                        <p className="mt-5 md:mt-6 text-[1.0625rem] md:text-lg leading-[1.45] md:leading-normal text-pretty text-bleu-nuit/75">
+                            <strong className="block mb-2 md:text-xl md:leading-[1.45] font-bold text-wrap text-bleu-nuit">For the founder who is 4 weeks into eating clean and already waiting to fail.</strong>
                             Every Thursday, I show you what I&apos;d look at if we were working together, so you can make better decisions about your own training and nutrition.
                         </p>
 
-                        <div className="mt-8">
+                        <div className="mt-[26px]">
                             <OptinForm
                                 submitLabel="Send me Thursday’s Brief"
                                 layout="joined"
+                                compact
                                 note={
-                                    <p className="mt-5 text-sm leading-normal text-pretty text-bleu-nuit/60">
+                                    <p className="mt-4 text-sm leading-normal text-pretty text-bleu-nuit/60">
                                         <span className="font-bold uppercase tracking-[-0.02em] text-bleu-nuit">Warning:</span>{" "}
                                         if you&apos;re after basic fitness tips, this ain&apos;t it. This is for men who fall off every time there&apos;s a trip, a merger or a sick kid.
                                     </p>
@@ -142,7 +144,7 @@ export default function BriefPage() {
                             />
                         </div>
 
-                        <section aria-labelledby="recent-issues" className="mt-12 md:mt-14 pt-8 border-t border-bleu-nuit/15">
+                        <section aria-labelledby="recent-issues" className="mt-10 pt-[26px] border-t border-bleu-nuit/15">
                             <h2 id="recent-issues" className="text-sm font-bold uppercase tracking-[-0.02em] text-bleu-nuit/70">
                                 From recent issues
                             </h2>
