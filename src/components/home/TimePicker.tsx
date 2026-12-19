@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CalendarEmbed, type ChosenSlot } from '@/components/home/CalendarEmbed'
-import { bootCal, getCalNamespace } from '@/lib/cal'
+import { CAL_NAMESPACE, bootCal, getCalNamespace } from '@/lib/cal'
 import { TIMES_SHOWN, fetchOpenTimes, groupByDay, pickTimes } from '@/lib/cal-slots'
 
 /* As in CalendarEmbed: nothing goes to Cal.com until he is on his way to the box. */
@@ -35,7 +35,15 @@ const LINK = 'min-h-11 font-bold text-bleu-accent hover:text-bleu-nuit transitio
  * the questions, emails and invite stay Cal.com's. If the times can't be read,
  * Cal.com's normal calendar takes the box.
  */
-export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwardUtm?: boolean; loadWhenNear?: boolean }) {
+export function TimePicker({
+  forwardUtm = false,
+  loadWhenNear = false,
+  namespace = CAL_NAMESPACE,
+}: {
+  forwardUtm?: boolean
+  loadWhenNear?: boolean
+  namespace?: string
+}) {
   const box = useRef<HTMLDivElement>(null)
   const [times, setTimes] = useState<string[] | null>(null)
   const [failed, setFailed] = useState(false)
@@ -88,7 +96,7 @@ export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwa
   // means Back; after a booking there are no fresh times.
   useEffect(() => {
     if (!slot) return
-    const cal = getCalNamespace()
+    const cal = getCalNamespace(namespace)
     let leftForm = false
     let done = false
     const onRoute = () => {
@@ -109,7 +117,7 @@ export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwa
     ]
     listeners.forEach((listener) => cal?.('on', listener))
     return () => listeners.forEach((listener) => cal?.('off', listener))
-  }, [slot])
+  }, [slot, namespace])
 
   // The form is taller than the times, and "More dates" sits at the bottom:
   // after either, bring the top of the box back into view.
@@ -127,7 +135,7 @@ export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwa
     return [...new Set([...US_ZONES, timeZone, ...all])]
   }, [timeZone])
 
-  if (failed) return <CalendarEmbed forwardUtm={forwardUtm} hideDetails />
+  if (failed) return <CalendarEmbed forwardUtm={forwardUtm} hideDetails namespace={namespace} />
 
   if (slot) {
     return (
@@ -146,7 +154,7 @@ export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwa
             </button>
           </div>
         )}
-        <CalendarEmbed forwardUtm={forwardUtm} hideDetails slot={slot} />
+        <CalendarEmbed forwardUtm={forwardUtm} hideDetails slot={slot} namespace={namespace} />
       </div>
     )
   }
@@ -156,10 +164,10 @@ export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwa
 
   return (
     <div ref={box} className="scroll-mt-24 bg-white px-4 pt-5 pb-3 text-bleu-nuit md:px-8 md:pt-7 md:pb-4" aria-busy={!times}>
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between md:gap-4">
         <h2 className="text-2xl md:text-[1.75rem] font-black tracking-[-0.04em]">Choose a time</h2>
         {timeZone && (
-          <label className="relative flex min-h-11 min-w-0 items-center gap-2 text-sm md:text-base font-bold text-bleu-accent focus-within:outline-2 focus-within:outline-offset-2">
+          <label className="relative flex min-h-11 w-fit min-w-0 max-w-full items-center gap-2 font-bold text-bleu-accent focus-within:outline-2 focus-within:outline-offset-2">
             <span className="truncate">{zoneName(timeZone)}</span>
             <svg aria-hidden="true" viewBox="0 0 12 8" className="h-2 w-3 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M1 1.5l5 5 5-5" />
@@ -183,7 +191,7 @@ export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwa
         )}
       </div>
 
-      <div className="mt-3 md:mt-5 md:grid md:grid-cols-3 md:gap-x-6">
+      <div className="mt-1 md:mt-5 md:grid md:grid-cols-3 md:gap-x-6">
         {times
           ? shown.map((day) => {
               const open = openDays.includes(day.key)
@@ -210,7 +218,8 @@ export function TimePicker({ forwardUtm = false, loadWhenNear = false }: { forwa
                       onClick={() => setOpenDays(open ? openDays.filter((key) => key !== day.key) : [...openDays, day.key])}
                       className={`${LINK} mt-1 text-sm md:w-full`}
                     >
-                      {open ? 'Fewer times' : day.times.length === TIMES_SHOWN + 1 ? '1 more time' : `${day.times.length - TIMES_SHOWN} more times`}
+                      {open ? 'Show fewer times ' : `Show ${day.times.length - TIMES_SHOWN} more ${day.times.length === TIMES_SHOWN + 1 ? 'time' : 'times'} `}
+                      <span aria-hidden="true">{open ? '↑' : '↓'}</span>
                     </button>
                   )}
                 </section>

@@ -47,7 +47,7 @@ describe('TimePicker', () => {
     const buttons = await screen.findAllByRole('button', { name: /^\d+:\d\d\s[ap]m$/ });
     expect(buttons).toHaveLength(2);
     fireEvent.click(buttons[1]);
-    expect(container.querySelector('#my-cal-inline-discovery-call')).not.toBeNull();
+    expect(container.querySelector('[data-cal-embed]')).not.toBeNull();
     fireEvent.click(screen.getByText('Change time'));
     expect(screen.getByText('Choose a time')).toBeInTheDocument();
   });
@@ -56,7 +56,7 @@ describe('TimePicker', () => {
     global.fetch = jest.fn().mockRejectedValue(new Error('down'));
     const { container } = render(<TimePicker />);
     await screen.findByText(/Times are in your time zone/);
-    expect(container.querySelector('#my-cal-inline-discovery-call')).not.toBeNull();
+    expect(container.querySelector('[data-cal-embed]')).not.toBeNull();
     expect(screen.queryByText('Choose a time')).toBeNull();
   });
 });

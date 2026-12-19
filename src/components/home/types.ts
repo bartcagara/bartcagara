@@ -38,8 +38,8 @@ export interface CTAButtonProps {
   icon?: boolean;
   className?: string;
   /**
-   * When true, render as a button that opens the Cal.com booking popup on
-   * click (via data-cal-* attributes) instead of a link.
+   * When true, render as a button that opens the booking box on
+   * click (BookingPopup) instead of a link.
    */
   cal?: boolean;
   /** Extra click handler (e.g. closing the mobile menu). */

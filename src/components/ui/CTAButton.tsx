@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Calendar } from "lucide-react";
 import { BUTTON_BASE, BUTTON_SIZE, BUTTON_VARIANT, BUTTON_ICON, ICON_STROKE } from "@/components/ui/buttonStyle";
 import type { CTAButtonProps } from "@/components/home/types";
-import { CAL_POPUP_ATTRIBUTES } from "@/lib/cal";
+import { BOOKING_BUTTON_ATTRIBUTES } from "@/lib/cal";
 import { getSamePageHashId, scrollToId } from "@/lib/scroll";
 
 /**
@@ -33,7 +33,7 @@ export function CTAButton({
 
   if (cal) {
     return (
-      <button type="button" {...CAL_POPUP_ATTRIBUTES} onClick={onClick} className={classes}>
+      <button type="button" {...BOOKING_BUTTON_ATTRIBUTES} onClick={onClick} className={classes}>
         {icon && <Calendar className={BUTTON_ICON[size === 'sm' ? 'sm' : 'md']} strokeWidth={ICON_STROKE} aria-hidden="true" />}
         {children}
       </button>

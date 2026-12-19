@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { getCalNamespace, onCalBooted } from '@/lib/cal';
+import { CAL_NAMESPACES, getCalNamespace, onCalBooted } from '@/lib/cal';
 import { usePostHogClient } from '@/lib/posthog-context';
 
 /** The one booked-call event. Carries `post` (registered on landing) like every other event. */
@@ -36,11 +36,13 @@ export function CalBookingTracker(): null {
     };
 
     return onCalBooted(() => {
-      const ns = getCalNamespace();
-      if (!ns || attached) return;
+      if (attached || !getCalNamespace()) return;
       attached = true;
-      ns('on', { action: 'bookingSuccessfulV2', callback: onBooked });
-      ns('on', { action: 'bookingSuccessful', callback: onBooked });
+      for (const name of CAL_NAMESPACES) {
+        const ns = getCalNamespace(name);
+        ns?.('on', { action: 'bookingSuccessfulV2', callback: onBooked });
+        ns?.('on', { action: 'bookingSuccessful', callback: onBooked });
+      }
     });
   }, [posthog]);
 

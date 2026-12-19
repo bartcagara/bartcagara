@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Mail, Calendar } from "lucide-react";
 import { BUTTON_BASE, BUTTON_SIZE, BUTTON_VARIANT, BUTTON_ICON, ICON_STROKE } from "@/components/ui/buttonStyle";
-import { CAL_POPUP_ATTRIBUTES } from "@/lib/cal";
+import { BOOKING_BUTTON_ATTRIBUTES } from "@/lib/cal";
 import { usePostHogClient } from "@/lib/posthog-context";
 import "./optin-form.css";
 
@@ -266,7 +266,7 @@ function SuccessState({ isDark }: { isDark: boolean }) {
         </p>
         <button
           type="button"
-          {...CAL_POPUP_ATTRIBUTES}
+          {...BOOKING_BUTTON_ATTRIBUTES}
           className={`${BUTTON_BASE} ${BUTTON_SIZE.sm} ${isDark ? BUTTON_VARIANT.light : BUTTON_VARIANT.dark}`}
         >
           <Calendar className={BUTTON_ICON.sm} strokeWidth={ICON_STROKE} aria-hidden="true" />

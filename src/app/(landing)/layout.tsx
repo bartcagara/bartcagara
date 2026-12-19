@@ -1,4 +1,4 @@
-import { CalScript } from "@/components/home/CalScript";
+import { BookingPopup } from "@/components/home/BookingPopup";
 import { CalBookingTracker } from "@/components/analytics/CalBookingTracker";
 
 export default function LandingLayout({
@@ -8,9 +8,9 @@ export default function LandingLayout({
 }) {
     return (
         <>
-            {/* Makes data-cal-* buttons (e.g. the opt-in success CTA) open the
-                booking popup, loading Cal.com on that press. */}
-            <CalScript />
+            {/* Makes booking buttons (e.g. the opt-in success CTA) open the
+                booking box, loading Cal.com on that press. */}
+            <BookingPopup />
             <CalBookingTracker />
             <main>
                 {children}

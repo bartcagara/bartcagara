@@ -21,7 +21,7 @@ export function FinalCTASection({ content }: FinalCTASectionProps) {
         </div>
 
         <div id="book-call" className="mt-12 scroll-mt-[88px] md:scroll-mt-[104px] border-2 border-white bg-white shadow-[3px_3px_0_0_var(--bleu-accent)] overflow-hidden">
-          <TimePicker loadWhenNear />
+          <TimePicker loadWhenNear forwardUtm />
         </div>
       </div>
     </section>

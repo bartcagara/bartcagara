@@ -1,8 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { CAL_LINK, bootCal, getCalNamespace, type CalNamespace } from '@/lib/cal'
+import { CAL_LINK, CAL_NAMESPACE, bootCal, getCalNamespace, type CalNamespace } from '@/lib/cal'
 
-const EMBED_ELEMENT_ID = 'my-cal-inline-discovery-call'
 /*
  * Cal's booker takes one to two seconds, nearly all of it Cal's own server, so
  * start well ahead (8 to 10 screens): it is drawn before even a fast scroller
@@ -37,14 +36,15 @@ const HEADER_CLEARANCE = 96
  * the times start inside the box, so scroll to that spot instead. This runs
  * after Cal's own listener and replaces its scroll.
  */
-function scrollToTimes(cal: CalNamespace) {
+function scrollToTimes(cal: CalNamespace, element: HTMLElement) {
   cal('on', {
     action: '__scrollByDistance',
     callback: (event: { detail: { data: { distance: number } } }) => {
-      const frame = document.querySelector(`#${EMBED_ELEMENT_ID} iframe`)
-      if (!frame) return
-      const top = window.scrollY + frame.getBoundingClientRect().top + event.detail.data.distance
-      window.scrollTo({ top: top - HEADER_CLEARANCE, behavior: 'smooth' })
+      const frame = element.querySelector('iframe')
+      if (!frame?.isConnected) return
+      const scroller = element.closest('dialog') ?? window
+      const top = frame.getBoundingClientRect().top + event.detail.data.distance
+      scroller.scrollBy({ top: top - HEADER_CLEARANCE, behavior: 'smooth' })
     },
   })
 }
@@ -89,22 +89,22 @@ function slotConfig({ start, timeZone }: ChosenSlot) {
  * `slot` opens straight on the booking form for that time (TimePicker uses it).
  *
  * `hideDetails` drops Cal.com's own event panel (/book and the home page say
- * it all themselves) and matches the booker to the frame around it. The booking
- * popup shares the namespace, so on the home page it takes the same look once
- * this calendar has loaded.
+ * it all themselves) and matches the booker to the frame around it.
  */
 export function CalendarEmbed({
   forwardUtm = false,
   loadWhenNear = false,
   hideDetails = false,
   slot,
-}: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean; slot?: ChosenSlot } = {}) {
+  namespace = CAL_NAMESPACE,
+}: { forwardUtm?: boolean; loadWhenNear?: boolean; hideDetails?: boolean; slot?: ChosenSlot; namespace?: string } = {}) {
   const initialized = useRef(false)
+  const container = useRef<HTMLDivElement>(null)
   const [timeZone, setTimeZone] = useState('')
 
   useEffect(() => {
     const load = () => {
-      if (initialized.current) return
+      if (initialized.current || !container.current) return
       initialized.current = true
       bootCal()
       const utm = forwardUtm
@@ -113,14 +113,14 @@ export function CalendarEmbed({
           )
         : {}
       if (hideDetails) {
-        getCalNamespace()?.('ui', {
+        getCalNamespace(namespace)?.('ui', {
           hideEventTypeDetails: true,
           layout: 'month_view',
           cssVarsPerTheme: FRAMED_CSS_VARS,
         })
       }
-      const cal = getCalNamespace()
-      if (cal) scrollToTimes(cal)
+      const cal = getCalNamespace(namespace)
+      if (cal) scrollToTimes(cal, container.current)
       // Cal puts the times beside the month in a box over 768px wide and under it
       // in a narrower one, and sizes the box to fit. Don't add
       // useSlotsViewOnSmallScreen: in a narrower box it swaps the month for the
@@ -128,13 +128,13 @@ export function CalendarEmbed({
       // hideDetails drops Cal's time zone too, so we write it.
       if (hideDetails && !slot) setTimeZone(timeZoneName())
       cal?.('inline', {
-        elementOrSelector: `#${EMBED_ELEMENT_ID}`,
+        elementOrSelector: container.current,
         config: { layout: 'month_view', ...utm, ...(slot && slotConfig(slot)) },
         calLink: CAL_LINK,
       })
     }
 
-    const element = document.getElementById(EMBED_ELEMENT_ID)
+    const element = container.current
     if (!loadWhenNear || !element) {
       load()
       return
@@ -150,14 +150,15 @@ export function CalendarEmbed({
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [forwardUtm, loadWhenNear, hideDetails, slot])
+  }, [forwardUtm, loadWhenNear, hideDetails, slot, namespace])
 
   // The scroll margin keeps the fixed header off the first field when Cal
   // scrolls back up to the form.
   return (
     <>
       <div
-        id={EMBED_ELEMENT_ID}
+        ref={container}
+        data-cal-embed
         className={`w-full [&>cal-inline]:scroll-mt-24 ${hideDetails ? 'min-h-[364px] lg:min-h-[571px]' : 'min-h-[700px]'}`}
       />
       {timeZone && (
