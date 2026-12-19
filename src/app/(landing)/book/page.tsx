@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 /* Word for word from their LinkedIn reviews (src/data/testimonials.ts), cut with an ellipsis. */
 const QUOTES = [
     {
-        text: "It has been 2 months since the 6 month coaching with Bart ended and I haven't missed a beat.",
+        text: "I also tried more programs and 30-day or 90-day challenges than I can count. … None of it worked. … It has been 2 months since the 6 month coaching with Bart ended and I haven't missed a beat.",
         name: "Drew White",
         role: "CEO at Upside Down Wealth",
         avatar: "/images/testimonials/avatars/drew-white.webp"
