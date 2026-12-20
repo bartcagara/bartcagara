@@ -74,7 +74,7 @@ const QUOTES = [
 /**
  * The Restart Audit booking page: /brief's header, then the open times
  * (TimePicker) and Cal.com's own form. Bookings land in the same Cal
- * event (discovery-call), so Zapier's tagging is unchanged; CalBookingTracker
+ * event (discovery-call), which the pre-call emails read as "he booked himself"; CalBookingTracker
  * in the landing layout fires `call_booked`, and the page's utm_* parameters
  * go to Cal with the booking.
  */
