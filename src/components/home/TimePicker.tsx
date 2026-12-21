@@ -29,6 +29,9 @@ const TIME_GRID = 'grid grid-cols-3 gap-2 md:grid-cols-1'
 const TIME_BOX = 'h-12 md:h-11 border'
 const LINK = 'min-h-11 font-bold text-bleu-accent hover:text-bleu-nuit transition-colors cursor-pointer'
 
+/** How long after bookerReady Cal's own loading can still change the route. */
+const FORM_SETTLES_MS = 2000
+
 /**
  * The booking box on /book and the home page (Bart and Astra, 19 Dec): three
  * days of open times at once, then Cal.com's own form for the time he taps, so
@@ -98,20 +101,21 @@ export function TimePicker({
 
   // Cal's form has its own Back button, which leads to Cal's month calendar.
   // Bring him back to our times instead: a route change followed by fresh times
-  // means Back; after a booking there are no fresh times. Only once the form is
-  // up: for a man signed in to Cal.com a route change is part of loading it, and
-  // Cal can fetch fresh times while he types, which must not lose his answers.
+  // means Back; after a booking there are no fresh times. Only once the form has
+  // settled: for a man signed in to Cal.com a route change is part of loading it,
+  // just before or just after bookerReady, and Cal fetches fresh times while he
+  // types, which must not lose his answers.
   useEffect(() => {
     if (!slot) return
     const cal = getCalNamespace(namespace)
-    let formUp = false
+    let readyAt = Infinity
     let leftForm = false
     let done = false
     const onReady = () => {
-      formUp = true
+      readyAt = Math.min(readyAt, Date.now())
     }
     const onRoute = () => {
-      if (formUp) leftForm = true
+      if (Date.now() - readyAt > FORM_SETTLES_MS) leftForm = true
     }
     const onTimes = () => {
       if (leftForm && !done) setSlot(null)

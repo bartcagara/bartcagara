@@ -53,7 +53,12 @@ describe('TimePicker', () => {
     expect(screen.getByText('Choose a time')).toBeInTheDocument();
   });
 
-  it('keeps the form when Cal.com refreshes its times, and leaves it on Back', async () => {
+  it.each([
+    ['before', ['slotsFetched', '__routeChanged', 'bookerReady']],
+    ['after', ['slotsFetched', 'bookerReady', '__routeChanged']],
+  ])('keeps the form when Cal.com refreshes its times (route change %s ready), and leaves it on Back', async (_, loading) => {
+    let now = 0;
+    const clock = jest.spyOn(Date, 'now').mockImplementation(() => now);
     const data = { '2026-12-21': at('15:00').map((start) => ({ start })) };
     global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ data }) });
     render(<TimePicker />);
@@ -67,12 +72,15 @@ describe('TimePicker', () => {
     fireEvent.click(time);
 
     // As Cal.com sends them to a man signed in to it: loading, then fresh times as he types.
-    ['slotsFetched', '__routeChanged', 'bookerReady', 'slotsFetched'].forEach(cal);
+    loading.forEach(cal);
+    now = 7000;
+    cal('slotsFetched');
     expect(screen.queryByText('Choose a time')).toBeNull();
 
     // The form's own Back button.
     ['__routeChanged', 'slotsFetched'].forEach(cal);
     expect(screen.getByText('Choose a time')).toBeInTheDocument();
+    clock.mockRestore();
   });
 
   it("falls back to Cal.com's calendar when the times can't be read", async () => {
