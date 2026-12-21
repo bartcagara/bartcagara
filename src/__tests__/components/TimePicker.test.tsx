@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { act, render, screen, fireEvent } from '@testing-library/react';
 import { TimePicker } from '@/components/home/TimePicker';
 import { groupByDay, pickTimes } from '@/lib/cal-slots';
 
@@ -38,6 +38,7 @@ describe('TimePicker', () => {
   afterEach(() => {
     global.fetch = realFetch;
     document.getElementById('cal-init-script')?.remove();
+    delete (window as { Cal?: unknown }).Cal;
   });
 
   it("opens Cal.com's form for the time he taps, and lets him change it", async () => {
@@ -49,6 +50,28 @@ describe('TimePicker', () => {
     fireEvent.click(buttons[1]);
     expect(container.querySelector('[data-cal-embed]')).not.toBeNull();
     fireEvent.click(screen.getByText('Change time'));
+    expect(screen.getByText('Choose a time')).toBeInTheDocument();
+  });
+
+  it('keeps the form when Cal.com refreshes its times, and leaves it on Back', async () => {
+    const data = { '2026-12-21': at('15:00').map((start) => ({ start })) };
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ data }) });
+    render(<TimePicker />);
+    const time = await screen.findByRole('button', { name: /^\d+:\d\d\s[ap]m$/ });
+    const listeners: { action: string; callback: () => void }[] = [];
+    const win = window as unknown as { Cal: { ns: Record<string, unknown> } };
+    win.Cal.ns['discovery-call'] = (method: string, options: { action: string; callback: () => void }) => {
+      if (method === 'on') listeners.push(options);
+    };
+    const cal = (action: string) => act(() => listeners.filter((l) => l.action === action).forEach((l) => l.callback()));
+    fireEvent.click(time);
+
+    // As Cal.com sends them to a man signed in to it: loading, then fresh times as he types.
+    ['slotsFetched', '__routeChanged', 'bookerReady', 'slotsFetched'].forEach(cal);
+    expect(screen.queryByText('Choose a time')).toBeNull();
+
+    // The form's own Back button.
+    ['__routeChanged', 'slotsFetched'].forEach(cal);
     expect(screen.getByText('Choose a time')).toBeInTheDocument();
   });
 

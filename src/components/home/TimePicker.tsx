@@ -98,14 +98,20 @@ export function TimePicker({
 
   // Cal's form has its own Back button, which leads to Cal's month calendar.
   // Bring him back to our times instead: a route change followed by fresh times
-  // means Back; after a booking there are no fresh times.
+  // means Back; after a booking there are no fresh times. Only once the form is
+  // up: for a man signed in to Cal.com a route change is part of loading it, and
+  // Cal can fetch fresh times while he types, which must not lose his answers.
   useEffect(() => {
     if (!slot) return
     const cal = getCalNamespace(namespace)
+    let formUp = false
     let leftForm = false
     let done = false
+    const onReady = () => {
+      formUp = true
+    }
     const onRoute = () => {
-      leftForm = true
+      if (formUp) leftForm = true
     }
     const onTimes = () => {
       if (leftForm && !done) setSlot(null)
@@ -115,6 +121,7 @@ export function TimePicker({
       setBooked(true)
     }
     const listeners = [
+      { action: 'bookerReady', callback: onReady },
       { action: '__routeChanged', callback: onRoute },
       { action: 'slotsFetched', callback: onTimes },
       { action: 'bookingSuccessfulV2', callback: onBooked },
